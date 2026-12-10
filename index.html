@@ -7,7 +7,15 @@
   <meta name="description" content="Finde die nächsten Halal-Restaurants in Wien – 100 % halal, Halal-Fleisch oder vegetarisch & Fisch.">
   <meta name="theme-color" content="#0f5132">
   <link rel="icon" href="assets/reines-gold.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Halal Wien">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" crossorigin="">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -25,15 +33,17 @@
   <nav class="filters" aria-label="Kategorien">
     <button class="chip t1 active" data-tier="1"><img src="assets/reines-gold.png" alt=""><span>Reines Gold <small>100 % halal · kein Alkohol</small></span></button>
     <button class="chip t2 active" data-tier="2"><img src="assets/halal-hafen.png" alt=""><span>Halal-Hafen <small>Fleisch halal · evtl. Alkohol</small></span></button>
-    <button class="chip t3 active" data-tier="3"><img src="assets/gruene-oase.png" alt=""><span>Grüne Oase <small>nicht halal · Veggie &amp; Fisch</small></span></button>
+    <button class="chip t3 active" data-tier="3"><img src="assets/gruene-oase.png" alt=""><span>Grüne Oase <small>nicht halal · Veggie, Fisch &amp; Asia</small></span></button>
+    <button class="chip t4 active" data-tier="4"><span class="emoji" aria-hidden="true">🛒</span><span>Halal-Basar <small>Halal-Supermärkte</small></span></button>
   </nav>
 
   <main class="layout">
     <section id="map" aria-label="Karte"></section>
     <aside class="panel">
       <div class="panel-head">
-        <input id="search" type="search" placeholder="Suche: Name, Küche, Bezirk …" aria-label="Suche">
+        <input id="search" type="search" placeholder="Suche: Name, Küche, Straße … (z. B. Sushi, Etsan)" aria-label="Suche">
         <p id="status" class="status">Tippe auf „In meiner Nähe“, um die nächsten Lokale zu sehen.</p>
+        <p id="install" class="install" hidden>📲 <b>Als App speichern:</b> <span id="install-text"></span> <button id="install-btn" class="btn primary small" hidden>Installieren</button></p>
       </div>
       <ol id="list" class="list"></ol>
       <footer class="foot">
@@ -48,6 +58,7 @@
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>

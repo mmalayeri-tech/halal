@@ -9,7 +9,8 @@ sortiert nach Entfernung, mit Gehzeit und Route.
 |---|---|---|
 | 🥇 | **Reines Gold** | 100 % halal, **kein Alkohol** im Lokal |
 | 🌙 | **Halal-Hafen** | Fleisch ist halal, Alkohol kann ausgeschenkt werden |
-| 🐟 | **Grüne Oase** | Nicht halal, aber viele vegetarische, vegane & Fisch-Gerichte |
+| 🍣 | **Grüne Oase** | Nicht halal, aber viele vegetarische, vegane, Fisch- & asiatische Gerichte |
+| 🛒 | **Halal-Basar** | Halal-Supermärkte & Fleischhauer (z. B. Etsan, Güvenli, SE&PAŞ) |
 
 Jedes Lokal bekommt außerdem einen kreativen Spitznamen (z. B. *„Schnitzel-Schatzkammer“*).
 
@@ -19,7 +20,8 @@ Jedes Lokal bekommt außerdem einen kreativen Spitznamen (z. B. *„Schnitzel-Sc
 - Filter pro Kategorie und Suche nach Name, Küche oder Adresse
 - 🧭 Route per Google Maps
 - 🔄 Live-Daten direkt aus OpenStreetMap nachladen
-- Läuft im Browser am Handy und Computer, ohne Installation
+- 📲 Als App auf den Homescreen legen (PWA), funktioniert auch offline
+- Über 770 Orte in ganz Wien inkl. Floridsdorf, mit Marker-Clustering
 
 ## Starten
 
