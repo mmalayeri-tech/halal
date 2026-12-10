@@ -63,3 +63,10 @@ left join public.reviews r on r.user_id = p.id
 group by p.id, p.username;
 
 grant select on public.leaderboard to anon, authenticated;
+
+-- Data-API-Zugriff ausdrücklich freigeben (nötig, wenn „Grant API access to new tables automatically“ aus ist).
+-- Die Zeilen-Regeln (RLS) oben bestimmen weiterhin, wer was ändern darf.
+grant usage on schema public to anon, authenticated;
+grant select on public.profiles, public.reviews to anon, authenticated;
+grant insert, update on public.profiles to authenticated;
+grant insert, update, delete on public.reviews to authenticated;
