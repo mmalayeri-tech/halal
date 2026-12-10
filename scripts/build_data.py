@@ -200,6 +200,16 @@ for v in json.load(open(os.path.join(here, "persisch.json"), encoding="utf-8")):
     else:
         places.append({**v, "src": "Recherche", "checked": "2026-12-10"})
 
+# Community-Liste (Ömer): nur neue Orte anhängen; vorhandene behalten ihre Einstufung
+for name, addr in {"Warung Salam": "Jägerstraße 26, 1200 Wien", "Ammi's Kitchen": "Herklotzgasse 5, 1150 Wien"}.items():
+    for q in places:
+        if q["name"] == name and not q.get("addr"):
+            q["addr"] = addr
+for v in json.load(open(os.path.join(here, "omer.json"), encoding="utf-8")):
+    vk = research_key(v["name"])
+    if not any(dist(v, q) < 120 and research_key(q["name"]) == vk for q in places):
+        places.append(v)
+
 # Alte Doppel-Pins am selben Ort (andere Schreibweise) bzw. dort geschlossen (Vegetasia → jetzt We Vegan by Kaoo)
 VEGAN_DUPES = {"SUESS'KIND", "Vevi Vegan Rolls and Pots", "Tau Vegan Restaurant", "Vegetasia"}
 places = [q for q in places if not (q["name"] in VEGAN_DUPES and q["tier"] != 5 and any(v["tier"] == 5 and dist(v, q) < 30 for v in places))]
