@@ -1,9 +1,9 @@
 (() => {
   const TIERS = {
-    1: { key: "reines-gold", name: "Reines Gold", desc: "100 % halal · kein Alkohol", color: "#D9A21C", a: "#FBE08A", edge: "#9C6B05", fg: "#5B3A00" },
-    2: { key: "halal-hafen", name: "Halal-Hafen", desc: "Fleisch halal · Alkohol möglich", color: "#0B8A57", a: "#34D399", edge: "#06623D", fg: "#FFFFFF" },
-    3: { key: "gruene-oase", name: "Grüne Oase", desc: "nicht halal · viel Veggie, Fisch & Asiatisch", color: "#0E9AA7", a: "#4FE0DA", edge: "#076B74", fg: "#FFFFFF" },
-    4: { key: "supermarkt", name: "Halal-Basar", desc: "Halal-Supermärkte & Fleischhauer", color: "#7442C8", a: "#B78BFA", edge: "#4F2A92", fg: "#FFFFFF" },
+    1: { key: "reines-gold", name: "Reines Gold", desc: "100 % halal · kein Alkohol", alc: "Kein Alkohol: keine alkoholischen Getränke im Lokal und nicht in den Speisen.", color: "#D9A21C", a: "#FBE08A", edge: "#9C6B05", fg: "#5B3A00" },
+    2: { key: "halal-hafen", name: "Halal-Hafen", desc: "Fleisch halal · Bier/Wein möglich", alc: "Das Fleisch ist halal, aber das Lokal kann alkoholische Getränke verkaufen. Bei Soßen & Desserts nachfragen, ob mit Alkohol gekocht wird.", color: "#0B8A57", a: "#34D399", edge: "#06623D", fg: "#FFFFFF" },
+    3: { key: "gruene-oase", name: "Grüne Oase", desc: "nicht halal · viel Veggie, Fisch & Asiatisch", alc: "Nicht halal. Alkoholische Getränke und Alkohol in Speisen sind möglich – Hinweis unten beachten.", color: "#0E9AA7", a: "#4FE0DA", edge: "#076B74", fg: "#FFFFFF" },
+    4: { key: "supermarkt", name: "Halal-Basar", desc: "Halal-Supermärkte & Fleischhauer", alc: "Geschäft: Ob Alkohol im Sortiment ist, hängt vom Laden ab.", color: "#7442C8", a: "#B78BFA", edge: "#4F2A92", fg: "#FFFFFF" },
   };
   const ICON = "assets/icons/";
   // Küchen-Symbol je Ort (eigene SVGs unter assets/icons/cuisine)
@@ -24,6 +24,23 @@
     const t = `${p.cuisine || ""} ${p.name || ""}`.toLowerCase();
     return (p._k = (CUISINE_RULES.find(([re]) => re.test(t)) || [0, "restaurant"])[1]);
   };
+  // Länderflaggen je Küche (Emoji); allgemeine Küchen wie „asiatisch“ bekommen bewusst keine Flagge
+  const FLAG_RULES = [
+    [/türk|turk|kebab|kebap|döner|doner/, "🇹🇷"], [/persi|iran/, "🇮🇷"], [/syri/, "🇸🇾"], [/liban|leban/, "🇱🇧"],
+    [/paläst|palest/, "🇵🇸"], [/ägypt|egypt/, "🇪🇬"], [/afghan/, "🇦🇫"], [/pakistan/, "🇵🇰"],
+    [/indisch|indian/, "🇮🇳"], [/nepal/, "🇳🇵"], [/sri.?lank/, "🇱🇰"], [/japan|sushi|ramen|sashimi|teppanyaki|izakaya/, "🇯🇵"],
+    [/chines|chinese|dim.?sum|malatang/, "🇨🇳"], [/taiwan/, "🇹🇼"], [/thai/, "🇹🇭"], [/vietnam|pho\b/, "🇻🇳"], [/korea/, "🇰🇷"],
+    [/ital|pizza|pasta|antipasti/, "🇮🇹"], [/griech|greek/, "🇬🇷"], [/kroat|croat/, "🇭🇷"], [/bosn/, "🇧🇦"], [/ungar|hungar/, "🇭🇺"],
+    [/ukrain/, "🇺🇦"], [/franz|french/, "🇫🇷"], [/mexi/, "🇲🇽"], [/peru/, "🇵🇪"], [/hawai/, "🇺🇸"], [/american|burger|hot.?dog/, "🇺🇸"],
+    [/österreich|austrian|wiener|viennese|regional|heuriger|kaiserschmarrn|schnitzel/, "🇦🇹"],
+  ];
+  const flagsOf = (p) => {
+    if (p._f !== undefined) return p._f;
+    const t = (p.cuisine || "").toLowerCase(), out = [];
+    for (const [re, f] of FLAG_RULES) if (re.test(t) && !out.includes(f)) out.push(f);
+    return (p._f = out.slice(0, 2).join(""));
+  };
+  const flagSpan = (p) => (flagsOf(p) ? `<span class="flags" role="img" aria-label="Küche aus ${esc(de(p.cuisine))}">${flagsOf(p)}</span>` : "");
   const ico = (name, cls = "") => `<span class="ico ${cls}" style="--i:url(${ICON}ui/${name}.svg)" aria-hidden="true"></span>`;
   const cico = (name, cls = "") => `<span class="ico ${cls}" style="--i:url(${ICON}cuisine/${name}.svg)" aria-hidden="true"></span>`;
   const VIENNA = [16.3738, 48.2082]; // [lon, lat]
@@ -200,8 +217,9 @@
       <h3>${esc(p.name)}</h3>
       ${p.nick ? `<p class="pnick">„${esc(p.nick)}“</p>` : ""}
       <p class="tierline">${badge(p.tier, "tierimg")}<span><b>${t.name}</b><br>${t.desc}</span></p>
+      <p class="prow alcrow t${p.tier}">${ico(p.tier === 1 ? "no-alcohol" : "glass")}<span>${t.alc}</span></p>
       ${Reviews.popupBlock(p)}
-      ${p.cuisine ? `<p class="prow">${cico(cuisineOf(p))}<span>${esc(de(p.cuisine))}</span></p>` : ""}
+      ${p.cuisine ? `<p class="prow">${cico(cuisineOf(p))}<span>${flagSpan(p)}${esc(de(p.cuisine))}</span></p>` : ""}
       ${p.addr ? `<p class="prow">${ico("pin")}<span>${esc(p.addr)}</span></p>` : ""}
       ${p.hours ? `<p class="prow">${ico("clock")}<span>${esc(p.hours)}</span></p>` : ""}
       ${p.note ? `<p class="prow">${ico("info")}<span>${esc(p.note)}</span></p>` : ""}
@@ -279,7 +297,7 @@
         ${me ? `<span class="dist">${fmt(p._d)}</span>` : ""}</div>
         ${Reviews.cardBadge(p)}
         ${p.nick ? `<div class="nick">„${esc(p.nick)}“</div>` : ""}
-        <div class="meta">${cico(cuisineOf(p), "mi")} ${TIERS[p.tier].name}${p.cuisine ? " · " + esc(de(p.cuisine)) : ""}${me ? " · " + walk(p._d) : ""}</div>
+        <div class="meta">${cico(cuisineOf(p), "mi")} ${TIERS[p.tier].name}${p.cuisine ? " · " + flagSpan(p) + esc(de(p.cuisine)) : ""}${me ? " · " + walk(p._d) : ""}</div>
         ${p.addr ? `<div class="meta">${esc(p.addr)}</div>` : ""}</div>`;
       li.onclick = () => {
         map.flyTo({ center: [p.lon, p.lat], zoom: 17, pitch: tilt(60), speed: 1.2, curve: 1.3 });
@@ -434,7 +452,7 @@
           fresh.push({
             name: t.name, tier, lat, lon, src: "OpenStreetMap", note: old?.note || "",
             addr: [t["addr:street"], t["addr:housenumber"]].filter(Boolean).join(" "),
-            _k: undefined, cuisine: tier === 4 ? t.shop : (t.cuisine || "").replace(/;/g, ", "), nick: old?.nick || "",
+            _k: undefined, _f: undefined, cuisine: tier === 4 ? t.shop : (t.cuisine || "").replace(/;/g, ", "), nick: old?.nick || "",
             web: t.website || t["contact:website"] || "", hours: t.opening_hours || "",
           });
         }

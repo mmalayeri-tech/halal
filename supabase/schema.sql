@@ -70,3 +70,6 @@ grant usage on schema public to anon, authenticated;
 grant select on public.profiles, public.reviews to anon, authenticated;
 grant insert, update on public.profiles to authenticated;
 grant insert, update, delete on public.reviews to authenticated;
+
+-- Alkohol getrennt erfassen: "alcohol" = alkoholische Getränke im Lokal, "alcohol_food" = Alkohol in den Speisen
+alter table public.reviews add column if not exists alcohol_food text not null default 'unbekannt' check (alcohol_food in ('ja', 'nein', 'unbekannt'));

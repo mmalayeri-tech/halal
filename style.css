@@ -274,3 +274,9 @@ body[data-theme="nacht"] .popup a { color: var(--atlas-gold); }
 body[data-theme="nacht"] .hudbtn[aria-pressed="true"] { color: var(--atlas-gold); }
 @media (max-width: 800px) { .top h1::before { display: none; } }
 .maplibregl-ctrl-top-left .maplibregl-ctrl-scale { margin: 10px 0 0 10px; }
+
+.alcrow { margin-top: 6px !important; padding: 6px 8px; border-radius: 8px; background: rgba(11,138,87,.08); font-size: 12px; line-height: 1.35; }
+.alcrow.t1 { background: rgba(217,162,28,.14); } .alcrow.t3 { background: rgba(14,154,167,.1); } .alcrow.t4 { background: rgba(116,66,200,.1); }
+.alcrow > .ico { color: inherit !important; opacity: .8; }
+.rvform label small { display: block; font-weight: 400; font-size: 11px; }
+.flags { margin-right: 3px; letter-spacing: 1px; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }

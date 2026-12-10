@@ -85,7 +85,7 @@ window.Reviews = (() => {
       return { id: u.id, username: name, email: u.email };
     },
     async reviews() {
-      const { data, error } = await sb.from("reviews").select("place_id,place_tier,user_id,stars,verdict,alcohol,comment,created_at,updated_at,profiles(username)").order("created_at", { ascending: false }).limit(5000);
+      const { data, error } = await sb.from("reviews").select("place_id,place_tier,user_id,stars,verdict,alcohol,alcohol_food,comment,created_at,updated_at,profiles(username)").order("created_at", { ascending: false }).limit(5000);
       if (error) throw error;
       return data.map((r) => ({ ...r, username: r.profiles?.username || "?" }));
     },
@@ -108,12 +108,13 @@ window.Reviews = (() => {
     const xpOf = new Map(board.map((b) => [b.user_id, b.xp]));
     stats = new Map();
     for (const r of all) {
-      const s = stats.get(r.place_id) || { n: 0, stars: 0, w: 0, legit: 0, zweifel: 0, nicht_halal: 0, wl: 0, wn: 0, alc: 0 };
+      const s = stats.get(r.place_id) || { n: 0, stars: 0, w: 0, legit: 0, zweifel: 0, nicht_halal: 0, wl: 0, wn: 0, alc: 0, alcFood: 0 };
       const w = 1 + 0.5 * level(xpOf.get(r.user_id) || 0); // erfahrene Spieler zählen mehr
       s.n++; s.stars += r.stars; s.w += w; s[r.verdict]++;
       if (r.verdict === "legit") s.wl += w;
       if (r.verdict === "nicht_halal") s.wn += w;
       if (r.alcohol === "ja") s.alc++;
+      if (r.alcohol_food === "ja") s.alcFood++;
       stats.set(r.place_id, s);
     }
     for (const s of stats.values()) {
@@ -146,7 +147,7 @@ window.Reviews = (() => {
     byId.set(id, p);
     const meter = s
       ? `<div class="meter"><div class="meter-fill cred-${s.status.k}" style="width:${Math.round(s.score * 100)}%"></div></div>
-         <p class="cred-line"><b>${ico(s.status.i)} ${s.status.t}</b><br>${stars(s.avg)} ${s.avg.toFixed(1).replace(".", ",")} · ${ico("check-circle")} ${s.legit} · ${ico("warning")} ${s.zweifel} · ${ico("x-circle")} ${s.nicht_halal}${s.alc ? ` · ${ico("glass")} ${s.alc}× Alkohol gesehen` : ""}</p>`
+         <p class="cred-line"><b>${ico(s.status.i)} ${s.status.t}</b><br>${stars(s.avg)} ${s.avg.toFixed(1).replace(".", ",")} · ${ico("check-circle")} ${s.legit} · ${ico("warning")} ${s.zweifel} · ${ico("x-circle")} ${s.nicht_halal}${s.alc ? `<br>${ico("glass")} ${s.alc}× gemeldet: alkoholische Getränke im Lokal` : ""}${s.alcFood ? `<br>${ico("warning")} ${s.alcFood}× gemeldet: Alkohol im Essen` : ""}</p>`
       : `<p class="cred-line">${ico("clock")} Noch keine Community-Bewertung – sei die/der Erste! <b>+50 XP</b></p>`;
     return `<div class="rv">${meter}<button class="btn primary js-rv" data-pid="${esc(id)}">${ico("star")} Bewerten & Legit-Check (${s ? s.n : 0})</button></div>`;
   }
@@ -221,8 +222,10 @@ window.Reviews = (() => {
       ? `<form class="mform rvform" id="rv-form">
           <label>Ist es legit halal?</label>
           <div class="seg">${Object.entries(VERDICT).map(([k, v]) => `<label><input type="radio" name="verdict" value="${k}" ${mine?.verdict === k || (!mine && k === "legit") ? "checked" : ""}><span>${v}</span></label>`).join("")}</div>
-          <label>Alkohol im Lokal gesehen?</label>
+          <label>Werden alkoholische Getränke verkauft oder ausgeschenkt?<small class="muted"> (Bier, Wein, Flaschen im Kühlschrank …)</small></label>
           <div class="seg">${[["nein", `${ico("no-alcohol")} Nein`], ["ja", `${ico("glass")} Ja`], ["unbekannt", `${ico("question")} Weiß nicht`]].map(([k, v]) => `<label><input type="radio" name="alcohol" value="${k}" ${(mine?.alcohol || "unbekannt") === k ? "checked" : ""}><span>${v}</span></label>`).join("")}</div>
+          <label>Wird mit Alkohol gekocht?<small class="muted"> (z. B. Wein in der Soße, Rum im Dessert)</small></label>
+          <div class="seg">${[["nein", `${ico("no-alcohol")} Nein`], ["ja", `${ico("warning")} Ja`], ["unbekannt", `${ico("question")} Weiß nicht`]].map(([k, v]) => `<label><input type="radio" name="alcohol_food" value="${k}" ${(mine?.alcohol_food || "unbekannt") === k ? "checked" : ""}><span>${v}</span></label>`).join("")}</div>
           <label>Sterne</label>
           <div class="starpick">${[5, 4, 3, 2, 1].map((n) => `<input type="radio" id="st${n}" name="stars" value="${n}" ${(mine?.stars || 5) === n ? "checked" : ""}><label for="st${n}" title="${n} Sterne">${ico("star")}</label>`).join("")}</div>
           <textarea name="comment" maxlength="500" rows="3" placeholder="Was hast du gesehen? Zertifikat, Fleischquelle, Personal gefragt … (ab 30 Zeichen +10 XP)">${esc(mine?.comment || "")}</textarea>
@@ -235,7 +238,7 @@ window.Reviews = (() => {
       ${form}
       <h3>Stimmen der Community</h3>
       <ul class="rvlist">${rs.map((r) => `<li><div><b>${LEVELS[level(xpOf.get(r.user_id) || 0)].icon} ${esc(r.username)}</b> <span class="muted">${stars(r.stars)}</span></div>
-        <div>${VERDICT[r.verdict]}${r.alcohol === "ja" ? ` · ${ico("glass")} Alkohol gesehen` : r.alcohol === "nein" ? ` · ${ico("no-alcohol")} kein Alkohol` : ""}</div>
+        <div>${VERDICT[r.verdict]}${r.alcohol === "ja" ? ` · ${ico("glass")} Getränke mit Alkohol` : r.alcohol === "nein" ? ` · ${ico("no-alcohol")} kein Alkohol-Ausschank` : ""}${r.alcohol_food === "ja" ? ` · ${ico("warning")} Alkohol im Essen` : r.alcohol_food === "nein" ? ` · ${ico("no-alcohol")} Essen ohne Alkohol` : ""}</div>
         ${r.comment ? `<p>${esc(r.comment)}</p>` : ""}<small class="muted">${new Date(r.updated_at || r.created_at).toLocaleDateString("de-AT")}</small></li>`).join("") || `<li class="muted">Noch leer.</li>`}</ul>
       ${LIVE ? "" : `<p class="muted small">Demo-Modus: Bewertungen sind nur auf diesem Gerät gespeichert.</p>`}`);
     d.querySelector("#rv-login")?.addEventListener("click", loginView);
@@ -244,7 +247,7 @@ window.Reviews = (() => {
       const f = new FormData(e.target), before = myStats(), lvBefore = level(before.xp);
       try {
         await api.upsert({ place_id: id, place_name: (p?.name || "").slice(0, 120), place_tier: p?.tier || 3,
-          stars: +f.get("stars"), verdict: f.get("verdict"), alcohol: f.get("alcohol"), comment: String(f.get("comment") || "").trim().slice(0, 500) });
+          stars: +f.get("stars"), verdict: f.get("verdict"), alcohol: f.get("alcohol"), alcohol_food: f.get("alcohol_food") || "unbekannt", comment: String(f.get("comment") || "").trim().slice(0, 500) });
       } catch { return toast("Speichern fehlgeschlagen – bitte später nochmal."); }
       await refresh();
       const after = myStats(), gained = after.xp - before.xp;
