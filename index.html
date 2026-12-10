@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Halal in a Map · Wien</title>
+  <meta name="description" content="Finde die nächsten Halal-Restaurants in Wien – 100 % halal, Halal-Fleisch oder vegetarisch & Fisch.">
+  <meta name="theme-color" content="#0f5132">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo">☪︎</span>
+      <div>
+        <h1>Halal in a Map</h1>
+        <p class="sub">Wien · Dein Halal-Kompass</p>
+      </div>
+    </div>
+    <button id="locate" class="btn primary">📍 In meiner Nähe</button>
+  </header>
+
+  <nav class="filters" aria-label="Kategorien">
+    <button class="chip t1 active" data-tier="1">🥇 Reines Gold <small>100 % halal · kein Alkohol</small></button>
+    <button class="chip t2 active" data-tier="2">🌙 Halal-Hafen <small>Fleisch halal · evtl. Alkohol</small></button>
+    <button class="chip t3 active" data-tier="3">🐟 Grüne Oase <small>nicht halal · Veggie &amp; Fisch</small></button>
+  </nav>
+
+  <main class="layout">
+    <section id="map" aria-label="Karte"></section>
+    <aside class="panel">
+      <div class="panel-head">
+        <input id="search" type="search" placeholder="Suche: Name, Küche, Bezirk …" aria-label="Suche">
+        <p id="status" class="status">Tippe auf „In meiner Nähe“, um die nächsten Lokale zu sehen.</p>
+      </div>
+      <ol id="list" class="list"></ol>
+      <footer class="foot">
+        <button id="live" class="btn ghost">🔄 Live-Daten aus OpenStreetMap laden</button>
+        <p class="disclaimer">
+          ⚠️ Halal-Status &amp; Alkoholausschank stammen aus Recherche (Zabihah, Halalfoodle, HalalSpy) und
+          OpenStreetMap. In Österreich gibt es keine einheitliche Pflicht-Zertifizierung – bitte vor Ort
+          nachfragen, wenn es dir wichtig ist. Karten © OpenStreetMap-Mitwirkende.
+        </p>
+      </footer>
+    </aside>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

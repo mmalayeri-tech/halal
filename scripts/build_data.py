@@ -1,0 +1,79 @@
+"""Erzeugt data.js aus kuratierter Liste + OpenStreetMap-Snapshot."""
+import json, math, os, hashlib
+here = os.path.dirname(__file__)
+
+# Kuratierte Einträge (Recherche Dez. 2026: Zabihah, Halalfoodle, HalalSpy)
+CURATED = [
+ # tier 1 = 100 % halal, kein Alkohol
+ dict(name="Döner'ci", tier=1, lat=48.1760057, lon=16.3658404, addr="Quellenstraße 171, 1100 Wien", cuisine="Döner", note="Österreichisches Halal-Zeichen sichtbar, kein Alkohol (Zabihah)."),
+ dict(name="Berliner Döner", tier=1, lat=48.20111, lon=16.3448447, addr="Zieglergasse 33, 1070 Wien", cuisine="Döner", note="Halal-Schild im Lokal, kein Alkohol (Zabihah)."),
+ dict(name="Das Göxl", tier=1, lat=48.2304508, lon=16.3736287, addr="Wallensteinstraße 48, 1200 Wien", cuisine="Wiener Küche", note="Halal-Schnitzel! Als 100 % halal, zertifiziert, ohne Alkohol gelistet."),
+ dict(name="Jasmin Al Sham", tier=1, lat=48.232647, lon=16.3554266, addr="Heiligenstädter Straße 9, 1090 Wien", cuisine="Syrisch", note="Vollständig halal, kein Alkohol (Zabihah)."),
+ dict(name="Mazaj", tier=1, lat=48.1801082, lon=16.3307061, addr="Reschgasse 23, 1120 Wien", cuisine="Arabisch", note="Fully halal, kein Alkohol (Halalfoodle)."),
+ # tier 2 = Fleisch halal, Alkohol möglich
+ dict(name="Pars", tier=2, lat=48.2082654, lon=16.3408277, addr="Lerchenfelder Straße 148, 1080 Wien", cuisine="Persisch", note="Essen vollständig halal, Alkohol auf der Karte."),
+ dict(name="Der Wiener Deewan", tier=2, lat=48.2170517, lon=16.3627577, addr="Liechtensteinstraße 10, 1090 Wien", cuisine="Pakistanisch", note="Halal-Curry, Zahl-was-du-willst. Laut Zabihah Alkoholausschank."),
+ dict(name="Kent", tier=2, lat=48.1780653, lon=16.3777135, addr="Gudrunstraße 120, 1100 Wien", cuisine="Türkisch", note="Fleisch halal, Alkohol wird serviert."),
+ dict(name="Indien Village", tier=2, lat=48.2135155, lon=16.3658763, addr="Rockhgasse 3, 1010 Wien", cuisine="Indisch", note="Halal-Lamm, Alkohol erhältlich."),
+ dict(name="Levante", tier=2, lat=48.2093447, lon=16.3674012, addr="Wallnerstraße, 1010 Wien", cuisine="Levantinisch", note="Halal-Schnitzel empfohlen, Alkohol erhältlich."),
+ # tier 3 = nicht halal, viel Vegetarisch/Fisch
+ dict(name="Tian", tier=3, lat=48.2052633, lon=16.3745292, addr="Himmelpfortgasse 23, 1010 Wien", cuisine="Vegetarisch (Fine Dining)", note="Komplett fleischlos. Alkohol wird serviert."),
+ dict(name="Swing Kitchen", tier=3, lat=48.2112102, lon=16.3786622, addr="Schwedenplatz 3-4, 1010 Wien", cuisine="Vegane Burger", note="100 % vegan, kein Fleisch."),
+ dict(name="Swing Kitchen", tier=3, lat=48.1971811, lon=16.3438398, addr="Schottenfeldgasse 3, 1070 Wien", cuisine="Vegane Burger", note="100 % vegan, kein Fleisch."),
+]
+
+NICK = {  # kreative Spitznamen nach Küche
+ "kebab": ["Döner-Dynastie", "Spieß-Palast", "Kebap-Kompass"],
+ "pizza": ["Pizza-Paradies", "Ofen-Oase"],
+ "burger": ["Burger-Basar", "Patty-Pascha"],
+ "turkish": ["Bosporus-Biss", "Anatolien-Eck"],
+ "arab": ["Levante-Lounge", "Gewürz-Karawane"],
+ "persian": ["Safran-Salon"],
+ "chicken": ["Hähnchen-Hafen"],
+ "fish": ["Fisch-Fjord", "Donau-Fang", "Kiemen-Kantine"],
+ "seafood": ["Meeres-Melodie", "Muschel-Mosaik"],
+ "vegetarian": ["Grünzeug-Garten", "Gemüse-Galaxie"],
+ "vegan": ["Pflanzen-Palast"],
+ "noodle": ["Nudel-Nirwana"], "ramen": ["Ramen-Reich"],
+ "italian": ["Bella-Halal"], "indian": ["Curry-Kosmos"], "falafel": ["Falafel-Fabrik"],
+}
+CUR_NICK = {"Döner'ci":"Der Favoritner Fleischmeister","Berliner Döner":"Spree trifft Donau","Das Göxl":"Schnitzel-Schatzkammer",
+ "Jasmin Al Sham":"Damaskus-Duft","Mazaj":"Meidlinger Mezze-Magie","Pars":"Persischer Teppich der Teller","Der Wiener Deewan":"Curry nach Herzenslust",
+ "Kent":"Kebap-Kathedrale","Indien Village":"Lamm-Lagune","Levante":"Schnitzel aus dem Morgenland","Tian":"Himmlisches Grün","Swing Kitchen":"Vegane Burger-Bühne"}
+
+def nick(name, cuisine):
+    h = int(hashlib.md5(name.encode()).hexdigest(), 16)
+    for c in (cuisine or "").split(";"):
+        if c in NICK: return NICK[c][h % len(NICK[c])]
+    return ["Geheimtipp-Grotte", "Gaumen-Galerie", "Wiener Wunderküche"][h % 3]
+
+def dist(a, b):
+    return math.hypot((a["lat"]-b["lat"])*111000, (a["lon"]-b["lon"])*74000)
+
+places = []
+for c in CURATED:
+    places.append({**c, "nick": CUR_NICK.get(c["name"], ""), "src": "Recherche"})
+
+osm = json.load(open(os.path.join(here, "osm-snapshot.json")))["elements"]
+for e in osm:
+    t = e["tags"]; name = t.get("name")
+    if not name or t.get("amenity") not in ("restaurant", "fast_food", "cafe"): continue
+    lat = e.get("lat") or e.get("center", {}).get("lat"); lon = e.get("lon") or e.get("center", {}).get("lon")
+    halal = t.get("diet:halal"); alc = t.get("drink:alcohol") or t.get("alcohol")
+    cui = t.get("cuisine", "")
+    if halal == "only" and alc != "yes": tier = 1
+    elif halal in ("only", "yes"): tier = 2
+    elif any(k in cui for k in ("fish", "seafood", "vegetarian", "vegan")) or t.get("diet:vegetarian") in ("yes","only") or t.get("diet:vegan") in ("yes","only"): tier = 3
+    else: continue
+    p = dict(name=name, tier=tier, lat=lat, lon=lon,
+             addr=" ".join(x for x in [t.get("addr:street",""), t.get("addr:housenumber","")] if x).strip() or "",
+             cuisine=cui.replace(";", ", "), note="", src="OpenStreetMap", nick=nick(name, cui),
+             web=t.get("website") or t.get("contact:website") or "", hours=t.get("opening_hours",""))
+    if any(q["name"].lower() == name.lower() and dist(q, p) < 150 for q in places): continue
+    places.append(p)
+
+with open(os.path.join(here, "..", "data.js"), "w") as f:
+    f.write("// Automatisch erzeugt von scripts/build_data.py – nicht von Hand bearbeiten.\n")
+    f.write("window.PLACES = " + json.dumps(places, ensure_ascii=False, indent=1) + ";\n")
+from collections import Counter
+print(len(places), Counter(p["tier"] for p in places))
