@@ -322,3 +322,8 @@ body[data-theme="nacht"] .hudbtn[aria-pressed="true"] { color: var(--atlas-gold)
   .hudbtn .ico { width: 20px; height: 20px; }
   .maplibregl-ctrl-top-left .maplibregl-ctrl-scale { display: none; }
 }
+
+/* Halal-Garantie-Hinweis am Listenende */
+.guarantee { margin: 10px 0 6px; padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.45;
+  background: rgba(217,162,28,.13); border-left: 4px solid var(--t1); color: var(--ink); }
+body[data-theme="nacht"] .guarantee { background: rgba(255,207,128,.1); }
