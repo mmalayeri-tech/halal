@@ -280,3 +280,44 @@ body[data-theme="nacht"] .hudbtn[aria-pressed="true"] { color: var(--atlas-gold)
 .alcrow > .ico { color: inherit !important; opacity: .8; }
 .rvform label small { display: block; font-weight: 400; font-size: 11px; }
 .flags { margin-right: 3px; letter-spacing: 1px; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+
+/* ---------- Handy: Bottom-Sheet für Details & aufgeräumte Karte ---------- */
+.sheet { display: none; }
+@media (max-width: 800px) {
+  .sheet { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1500; max-height: min(58vh, 520px);
+    background: var(--card, #fff); color: var(--ink); border-radius: 20px 20px 0 0; box-shadow: 0 -10px 40px rgba(0,0,0,.28);
+    transform: translateY(105%); transition: transform .22s ease-out; display: flex; flex-direction: column; }
+  .sheet[hidden] { display: none !important; }
+  .sheet.open { transform: translateY(0); }
+  .sheet-grip { width: 42px; height: 5px; border-radius: 3px; background: var(--line); margin: 8px auto 2px; flex: 0 0 auto; }
+  .sheet-x { position: absolute; top: 10px; right: 12px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(127,127,127,.15);
+    color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+  .sheet-x .ico { width: 16px; height: 16px; }
+  .sheet-body { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 18px calc(18px + env(safe-area-inset-bottom)); overscroll-behavior: contain; }
+  .sheet .popup h3 { font-size: 21px; margin: 4px 44px 2px 0; line-height: 1.2; }
+  .sheet .popup p { font-size: 14px; margin: 6px 0; }
+  .sheet .popup .pnick { font-size: 14px; }
+  .sheet .popup .tierline .tierimg { width: 40px; height: 40px; }
+  .sheet .alcrow { font-size: 13px; padding: 9px 11px; }
+  .sheet .rv .btn { padding: 11px 12px; font-size: 14px; }
+  .sheet .pact { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sheet .pact .btn { padding: 11px 10px; font-size: 13px; justify-content: center; }
+  .sheet .pact .js-way { grid-column: 1 / -1; }
+  .sheet .psrc { font-size: 12px; opacity: .7; }
+  body[data-theme="nacht"] .sheet { background: #142934; border-top: 1px solid var(--atlas-line); }
+  .waypoint { top: 10px !important; bottom: auto !important; left: 10px !important; right: 62px !important; transform: none !important; max-width: none !important; }
+  body.sheet-open .hud-bl, body.sheet-open .hud-br, body.sheet-open .hud-tr, body.sheet-open .maplibregl-ctrl-bottom-right { opacity: 0; pointer-events: none; }
+  .hud-bl, .hud-br, .hud-tr { transition: opacity .2s; }
+  /* weniger Gedränge auf der Karte */
+  .layout { grid-template-rows: 62vh auto; }
+  .radar-ring { width: 92px !important; height: 92px !important; }
+  .compass { width: 22px; height: 22px; }
+  #compass-needle { width: 16px; height: 16px; }
+  .hud-bl { left: 10px; bottom: 10px; }
+  .hud-tr { top: 10px; right: 10px; }
+  .hud-tr .hudgroup:nth-child(2) { display: none; } /* Zoom per Fingergeste */
+  .hud-br { right: 10px; bottom: 34px; }
+  .hudbtn, .hudbtn.sq { min-width: 42px; width: 42px; height: 42px; }
+  .hudbtn .ico { width: 20px; height: 20px; }
+  .maplibregl-ctrl-top-left .maplibregl-ctrl-scale { display: none; }
+}

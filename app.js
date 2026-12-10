@@ -231,7 +231,61 @@
       </div>
     </div>`;
   }
-  const openPlace = (p) => popup.setLngLat([p.lon, p.lat]).setHTML(popupHtml(p)).addTo(map);
+  // Handy: Details als Bottom-Sheet (wie Karten-Apps), Desktop: klassisches Popup
+  const isMobile = () => matchMedia("(max-width: 800px)").matches;
+  const sheet = $("#sheet");
+  let sheetPlace = null;
+  function closeSheet() {
+    if (sheet.hidden) return;
+    sheet.classList.remove("open");
+    document.body.classList.remove("sheet-open");
+    sheetPlace = null;
+    setTimeout(() => { if (!sheet.classList.contains("open")) sheet.hidden = true; }, 220);
+  }
+  function openSheet(p) {
+    sheetPlace = p;
+    sheet.querySelector(".sheet-body").innerHTML = popupHtml(p);
+    sheet.querySelector(".sheet-body").scrollTop = 0;
+    sheet.hidden = false;
+    void sheet.offsetHeight; // Layout erzwingen, damit die Einblend-Animation startet
+    sheet.classList.add("open"); document.body.classList.add("sheet-open");
+    // Pin in den freien Kartenbereich über dem Sheet rücken
+    {
+      const mr = map.getContainer().getBoundingClientRect();
+      const sheetTop = window.innerHeight - sheet.offsetHeight; // Endposition, unabhängig von der Animation
+      const top = Math.max(mr.top, 0), bottom = Math.min(mr.bottom, sheetTop);
+      const target = (top + bottom) / 2 - mr.top + 20; // +20: Nadelspitze
+      map.easeTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), 16), offset: [0, target - mr.height / 2], duration: 600 });
+    }
+  }
+  const openPlace = (p) => {
+    if (isMobile()) { popup.remove(); openSheet(p); }
+    else { closeSheet(); popup.setLngLat([p.lon, p.lat]).setHTML(popupHtml(p)).addTo(map); }
+  };
+  sheet.querySelector(".sheet-x").onclick = closeSheet;
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
+  // Nach unten wischen schließt das Sheet
+  let dragY = null;
+  sheet.addEventListener("touchstart", (e) => {
+    if (sheet.querySelector(".sheet-body").scrollTop > 0 && !e.target.closest(".sheet-grip")) return;
+    dragY = e.touches[0].clientY;
+  }, { passive: true });
+  sheet.addEventListener("touchmove", (e) => {
+    if (dragY === null) return;
+    const dy = Math.max(0, e.touches[0].clientY - dragY);
+    sheet.style.transform = `translateY(${dy}px)`;
+  }, { passive: true });
+  sheet.addEventListener("touchend", (e) => {
+    if (dragY === null) return;
+    const dy = e.changedTouches[0].clientY - dragY;
+    dragY = null; sheet.style.transform = "";
+    if (dy > 70) closeSheet();
+  });
+  // Tippen auf leere Karte schließt das Sheet
+  map.on("click", (e) => {
+    if (picking || sheet.hidden) return;
+    if (!map.queryRenderedFeatures(e.point, { layers: ["blips", "clusters", "landmarks"] }).length) closeSheet();
+  });
   map.on("click", "blips", (e) => !picking && openPlace(shown[e.features[0].properties.i]));
   map.on("click", "landmarks", (e) => {
     if (picking || map.queryRenderedFeatures(e.point, { layers: ["blips", "clusters"] }).length) return;
@@ -300,9 +354,9 @@
         <div class="meta">${cico(cuisineOf(p), "mi")} ${TIERS[p.tier].name}${p.cuisine ? " · " + flagSpan(p) + esc(de(p.cuisine)) : ""}${me ? " · " + walk(p._d) : ""}</div>
         ${p.addr ? `<div class="meta">${esc(p.addr)}</div>` : ""}</div>`;
       li.onclick = () => {
-        map.flyTo({ center: [p.lon, p.lat], zoom: 17, pitch: tilt(60), speed: 1.2, curve: 1.3 });
-        map.once("moveend", () => openPlace(p));
-        if (matchMedia("(max-width: 800px)").matches) window.scrollTo({ top: 0, behavior: "smooth" });
+        if (!isMobile()) map.flyTo({ center: [p.lon, p.lat], zoom: 17, pitch: tilt(60), speed: 1.2, curve: 1.3 });
+        if (isMobile()) { window.scrollTo({ top: 0, behavior: "smooth" }); openPlace(p); }
+        else map.once("moveend", () => openPlace(p));
       };
       list.appendChild(li);
     });
@@ -468,7 +522,7 @@
   };
 
   render();
-  Reviews.init(() => render(true));
+  Reviews.init(() => { render(true); if (sheetPlace) sheet.querySelector(".sheet-body").innerHTML = popupHtml(sheetPlace); });
   window.addEventListener("resize", () => { map.resize(); radar.resize(); });
   window.__map = map; // zum Debuggen
 
