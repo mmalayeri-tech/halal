@@ -5,22 +5,23 @@ window.Reviews = (() => {
   const LIVE = !!(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY && window.supabase);
   const sb = LIVE ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY) : null;
 
+  const ico = (name, cls = "") => `<span class="ico ${cls}" style="--i:url(assets/icons/${name.includes("/") ? name : "ui/" + name}.svg)" aria-hidden="true"></span>`;
   const LEVELS = [
-    { xp: 0, name: "Lehrling", icon: "🧭" },
-    { xp: 100, name: "Kundschafter", icon: "🔎" },
-    { xp: 300, name: "Halal-Detektiv", icon: "🕵️" },
-    { xp: 700, name: "Gourmet-Gelehrter", icon: "📜" },
-    { xp: 1500, name: "Legende von Wien", icon: "👑" },
+    { xp: 0, name: "Lehrling", icon: ico("compass") },
+    { xp: 100, name: "Kundschafter", icon: ico("binoculars") },
+    { xp: 300, name: "Halal-Detektiv", icon: ico("magnifier-check") },
+    { xp: 700, name: "Gourmet-Gelehrter", icon: ico("scroll") },
+    { xp: 1500, name: "Legende von Wien", icon: ico("crown") },
   ];
   const BADGES = [
-    { id: "first", icon: "🌱", name: "Erste Bewertung", test: (s) => s.reviews >= 1 },
-    { id: "regular", icon: "🍽️", name: "Stammgast (10 Bewertungen)", test: (s) => s.reviews >= 10 },
-    { id: "explorer", icon: "🗺️", name: "Entdecker (als Erste/r an einem Ort)", test: (s) => s.firsts >= 1 },
-    { id: "pioneer", icon: "🚩", name: "Pionier (5× als Erste/r)", test: (s) => s.firsts >= 5 },
-    { id: "bazaar", icon: "🛒", name: "Basar-Boss (3 Supermärkte)", test: (s) => s.markets >= 3 },
-    { id: "samurai", icon: "🍣", name: "Sushi-Samurai (3× Grüne Oase)", test: (s) => s.oasis >= 3 },
+    { id: "first", icon: ico("sprout"), name: "Erste Bewertung", test: (s) => s.reviews >= 1 },
+    { id: "regular", icon: ico("plate"), name: "Stammgast (10 Bewertungen)", test: (s) => s.reviews >= 10 },
+    { id: "explorer", icon: ico("map"), name: "Entdecker (als Erste/r an einem Ort)", test: (s) => s.firsts >= 1 },
+    { id: "pioneer", icon: ico("flag"), name: "Pionier (5× als Erste/r)", test: (s) => s.firsts >= 5 },
+    { id: "bazaar", icon: ico("cuisine/basket"), name: "Basar-Boss (3 Supermärkte)", test: (s) => s.markets >= 3 },
+    { id: "samurai", icon: ico("cuisine/sushi"), name: "Sushi-Samurai (3× Grüne Oase)", test: (s) => s.oasis >= 3 },
   ];
-  const VERDICT = { legit: "✅ Legit halal", zweifel: "⚠️ Zweifel", nicht_halal: "❌ Nicht halal" };
+  const VERDICT = { legit: `${ico("check-circle")} Legit halal`, zweifel: `${ico("warning")} Zweifel`, nicht_halal: `${ico("x-circle")} Nicht halal` };
   const level = (xp) => { let i = 0; LEVELS.forEach((l, j) => { if (xp >= l.xp) i = j; }); return i; };
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -118,10 +119,10 @@ window.Reviews = (() => {
     for (const s of stats.values()) {
       s.avg = s.stars / s.n;
       s.score = s.wl / s.w;
-      s.status = s.wn / s.w >= 0.5 ? { k: "bad", t: "❌ Community meldet: nicht halal" }
-        : s.score >= 0.85 && s.w >= 10 ? { k: "gold", t: "🏆 Gold-Vertrauen" }
-        : s.score >= 0.75 && s.w >= 3 ? { k: "ok", t: "✅ Community-bestätigt" }
-        : { k: "mid", t: "🟡 Wird geprüft" };
+      s.status = s.wn / s.w >= 0.5 ? { k: "bad", i: "x-circle", t: "Community meldet: nicht halal" }
+        : s.score >= 0.85 && s.w >= 10 ? { k: "gold", i: "trophy", t: "Gold-Vertrauen" }
+        : s.score >= 0.75 && s.w >= 3 ? { k: "ok", i: "check-circle", t: "Community-bestätigt" }
+        : { k: "mid", i: "clock", t: "Wird geprüft" };
     }
   }
   async function refresh() {
@@ -134,20 +135,20 @@ window.Reviews = (() => {
   const myStats = () => board.find((b) => user && b.user_id === user.id) || { reviews: 0, firsts: 0, markets: 0, oasis: 0, xp: 0 };
 
   // ---------- UI-Bausteine ----------
-  const stars = (n) => "★★★★★".slice(0, Math.round(n)) + "☆☆☆☆☆".slice(0, 5 - Math.round(n));
+  const stars = (n) => `<span class="stars" role="img" aria-label="${Math.round(n)} von 5 Sternen">${[1, 2, 3, 4, 5].map((i) => ico(i <= Math.round(n) ? "star" : "star-outline")).join("")}</span>`;
   function cardBadge(p) {
     const s = stats.get(pid(p));
     if (!s) return "";
-    return `<span class="cred cred-${s.status.k}" title="${esc(s.status.t)}">${s.status.k === "bad" ? "❌" : s.status.k === "gold" ? "🏆" : "✅"} ${s.legit} · ${stars(s.avg)}</span>`;
+    return `<span class="cred cred-${s.status.k}" title="${esc(s.status.t)}">${ico(s.status.i)} ${s.legit} · ${stars(s.avg)}</span>`;
   }
   function popupBlock(p) {
     const id = pid(p), s = stats.get(id);
     byId.set(id, p);
     const meter = s
       ? `<div class="meter"><div class="meter-fill cred-${s.status.k}" style="width:${Math.round(s.score * 100)}%"></div></div>
-         <p class="cred-line"><b>${s.status.t}</b><br>${stars(s.avg)} ${s.avg.toFixed(1).replace(".", ",")} · ✅ ${s.legit} · ⚠️ ${s.zweifel} · ❌ ${s.nicht_halal}${s.alc ? ` · 🍺 ${s.alc}× Alkohol gesehen` : ""}</p>`
-      : `<p class="cred-line">🟡 Noch keine Community-Bewertung – sei die/der Erste! <b>+50 XP</b></p>`;
-    return `<div class="rv">${meter}<button class="btn primary js-rv" data-pid="${esc(id)}">⭐ Bewerten & Legit-Check (${s ? s.n : 0})</button></div>`;
+         <p class="cred-line"><b>${ico(s.status.i)} ${s.status.t}</b><br>${stars(s.avg)} ${s.avg.toFixed(1).replace(".", ",")} · ${ico("check-circle")} ${s.legit} · ${ico("warning")} ${s.zweifel} · ${ico("x-circle")} ${s.nicht_halal}${s.alc ? ` · ${ico("glass")} ${s.alc}× Alkohol gesehen` : ""}</p>`
+      : `<p class="cred-line">${ico("clock")} Noch keine Community-Bewertung – sei die/der Erste! <b>+50 XP</b></p>`;
+    return `<div class="rv">${meter}<button class="btn primary js-rv" data-pid="${esc(id)}">${ico("star")} Bewerten & Legit-Check (${s ? s.n : 0})</button></div>`;
   }
 
   // ---------- Modal ----------
@@ -162,7 +163,7 @@ window.Reviews = (() => {
 
   function askName() {
     return new Promise((ok) => {
-      const d = open(`<h2>🎮 Wähle deinen Spielernamen</h2>
+      const d = open(`<h2>${ico("user")} Wähle deinen Spielernamen</h2>
         <p class="muted">Er wird bei deinen Bewertungen und in der Bestenliste angezeigt. 3–20 Zeichen.</p>
         <form class="mform" id="name-form"><input name="n" required minlength="3" maxlength="20" placeholder="z. B. DönerDetektiv" autocomplete="nickname">
         <button class="btn primary">Los geht's</button></form>`);
@@ -176,21 +177,21 @@ window.Reviews = (() => {
 
   function loginView() {
     const html = LIVE
-      ? `<h2>👤 Anmelden</h2><p class="muted">Wir schicken dir einen Login-Link per E-Mail – kein Passwort nötig.</p>
+      ? `<h2>${ico("user")} Anmelden</h2><p class="muted">Wir schicken dir einen Login-Link per E-Mail – kein Passwort nötig.</p>
          <form class="mform" id="login-form"><input name="email" type="email" required placeholder="deine@email.at" autocomplete="email">
-         <button class="btn primary">Login-Link senden</button></form>
+         <button class="btn primary">${ico("mail")} Login-Link senden</button></form>
          ${cfg.GOOGLE_LOGIN ? `<button class="btn ghost wide" id="google">Mit Google anmelden</button>` : ""}`
-      : `<h2>👤 Anmelden (Demo-Modus)</h2><p class="muted">Der Server für gemeinsame Bewertungen ist noch nicht verbunden.
+      : `<h2>${ico("user")} Anmelden (Demo-Modus)</h2><p class="muted">Der Server für gemeinsame Bewertungen ist noch nicht verbunden.
          Du kannst alles ausprobieren – Bewertungen bleiben vorerst nur auf diesem Gerät.</p>
          <button class="btn primary wide" id="demo-login">Spielernamen wählen & starten</button>`;
     const d = open(html);
     d.querySelector("#login-form")?.addEventListener("submit", async (e) => {
       e.preventDefault();
-      try { await api.signIn(e.target.email.value.trim()); open(`<h2>📬 Check deine E-Mails</h2><p>Klick auf den Link in der Mail, dann bist du eingeloggt.</p>`); }
+      try { await api.signIn(e.target.email.value.trim()); open(`<h2>${ico("mail")} Check deine E-Mails</h2><p>Klick auf den Link in der Mail, dann bist du eingeloggt.</p>`); }
       catch { toast("Login-Link konnte nicht gesendet werden."); }
     });
     d.querySelector("#google")?.addEventListener("click", () => live.google());
-    d.querySelector("#demo-login")?.addEventListener("click", async () => { await demo.signIn(); await refresh(); if (user) toast(`Willkommen, ${user.username}! 🎉`); });
+    d.querySelector("#demo-login")?.addEventListener("click", async () => { await demo.signIn(); await refresh(); if (user) toast(`${ico("user")} Willkommen, ${esc(user.username)}!`); });
   }
 
   function profileView() {
@@ -200,14 +201,14 @@ window.Reviews = (() => {
     const d = open(`<h2>${L.icon} ${esc(user.username)}</h2>
       <p class="lvl">Level ${li + 1} · <b>${L.name}</b> · ${s.xp} XP</p>
       <div class="xpbar"><div style="width:${pct}%"></div></div>
-      <p class="muted">${N ? `Noch ${N.xp - s.xp} XP bis <b>${N.icon} ${N.name}</b>` : "Höchstes Level erreicht! 👑"}</p>
+      <p class="muted">${N ? `Noch ${N.xp - s.xp} XP bis <b>${N.icon} ${N.name}</b>` : `Höchstes Level erreicht! ${ico("crown")}`}</p>
       <h3>Abzeichen</h3>
       <div class="badges">${BADGES.map((b) => `<span class="bdg ${b.test(s) ? "on" : ""}" title="${esc(b.name)}">${b.icon}<small>${esc(b.name.split(" (")[0])}</small></span>`).join("")}</div>
-      <h3>🏆 Bestenliste</h3>
+      <h3>${ico("trophy")} Bestenliste</h3>
       <ol class="board">${top.map((b) => `<li class="${b.user_id === user.id ? "me-row" : ""}"><span>${LEVELS[level(b.xp)].icon} ${esc(b.username)}</span><b>${b.xp} XP</b></li>`).join("") || "<li>Noch niemand – leg los!</li>"}</ol>
       <p class="muted small">XP: 20 pro Bewertung · +10 mit Kommentar (ab 30 Zeichen) · +30 als Erste/r an einem Ort.
       Höhere Level zählen beim Legit-Check stärker.</p>
-      <button class="btn ghost wide" id="logout">Abmelden</button>`);
+      <button class="btn ghost wide" id="logout">${ico("logout")} Abmelden</button>`);
     d.querySelector("#logout").onclick = async () => { await api.signOut(); close(); await refresh(); toast("Abgemeldet."); };
   }
 
@@ -221,20 +222,20 @@ window.Reviews = (() => {
           <label>Ist es legit halal?</label>
           <div class="seg">${Object.entries(VERDICT).map(([k, v]) => `<label><input type="radio" name="verdict" value="${k}" ${mine?.verdict === k || (!mine && k === "legit") ? "checked" : ""}><span>${v}</span></label>`).join("")}</div>
           <label>Alkohol im Lokal gesehen?</label>
-          <div class="seg">${[["nein", "🚫 Nein"], ["ja", "🍺 Ja"], ["unbekannt", "🤷 Weiß nicht"]].map(([k, v]) => `<label><input type="radio" name="alcohol" value="${k}" ${(mine?.alcohol || "unbekannt") === k ? "checked" : ""}><span>${v}</span></label>`).join("")}</div>
+          <div class="seg">${[["nein", `${ico("no-alcohol")} Nein`], ["ja", `${ico("glass")} Ja`], ["unbekannt", `${ico("question")} Weiß nicht`]].map(([k, v]) => `<label><input type="radio" name="alcohol" value="${k}" ${(mine?.alcohol || "unbekannt") === k ? "checked" : ""}><span>${v}</span></label>`).join("")}</div>
           <label>Sterne</label>
-          <div class="starpick">${[5, 4, 3, 2, 1].map((n) => `<input type="radio" id="st${n}" name="stars" value="${n}" ${(mine?.stars || 5) === n ? "checked" : ""}><label for="st${n}" title="${n} Sterne">★</label>`).join("")}</div>
+          <div class="starpick">${[5, 4, 3, 2, 1].map((n) => `<input type="radio" id="st${n}" name="stars" value="${n}" ${(mine?.stars || 5) === n ? "checked" : ""}><label for="st${n}" title="${n} Sterne">${ico("star")}</label>`).join("")}</div>
           <textarea name="comment" maxlength="500" rows="3" placeholder="Was hast du gesehen? Zertifikat, Fleischquelle, Personal gefragt … (ab 30 Zeichen +10 XP)">${esc(mine?.comment || "")}</textarea>
           <button class="btn primary wide">${mine ? "Bewertung aktualisieren" : "Bewertung abgeben (+20 XP)"}</button>
         </form>`
-      : `<button class="btn primary wide" id="rv-login">👤 Anmelden, um zu bewerten</button>`;
+      : `<button class="btn primary wide" id="rv-login">${ico("user")} Anmelden, um zu bewerten</button>`;
     const d = open(`<h2>${esc(p?.name || "Ort")}</h2>
-      ${s ? `<p class="cred-line"><b>${s.status.t}</b> · ${stars(s.avg)} ${s.avg.toFixed(1).replace(".", ",")} aus ${s.n} Bewertung${s.n === 1 ? "" : "en"}</p>
-        <div class="meter"><div class="meter-fill cred-${s.status.k}" style="width:${Math.round(s.score * 100)}%"></div></div>` : `<p class="muted">Noch keine Bewertungen. Erste Bewertung = <b>+50 XP</b> & Abzeichen „Entdecker“ 🗺️</p>`}
+      ${s ? `<p class="cred-line"><b>${ico(s.status.i)} ${s.status.t}</b> · ${stars(s.avg)} ${s.avg.toFixed(1).replace(".", ",")} aus ${s.n} Bewertung${s.n === 1 ? "" : "en"}</p>
+        <div class="meter"><div class="meter-fill cred-${s.status.k}" style="width:${Math.round(s.score * 100)}%"></div></div>` : `<p class="muted">Noch keine Bewertungen. Erste Bewertung = <b>+50 XP</b> & Abzeichen „Entdecker“ ${ico("map")}</p>`}
       ${form}
       <h3>Stimmen der Community</h3>
       <ul class="rvlist">${rs.map((r) => `<li><div><b>${LEVELS[level(xpOf.get(r.user_id) || 0)].icon} ${esc(r.username)}</b> <span class="muted">${stars(r.stars)}</span></div>
-        <div>${VERDICT[r.verdict]}${r.alcohol === "ja" ? " · 🍺 Alkohol gesehen" : r.alcohol === "nein" ? " · 🚫 kein Alkohol" : ""}</div>
+        <div>${VERDICT[r.verdict]}${r.alcohol === "ja" ? ` · ${ico("glass")} Alkohol gesehen` : r.alcohol === "nein" ? ` · ${ico("no-alcohol")} kein Alkohol` : ""}</div>
         ${r.comment ? `<p>${esc(r.comment)}</p>` : ""}<small class="muted">${new Date(r.updated_at || r.created_at).toLocaleDateString("de-AT")}</small></li>`).join("") || `<li class="muted">Noch leer.</li>`}</ul>
       ${LIVE ? "" : `<p class="muted small">Demo-Modus: Bewertungen sind nur auf diesem Gerät gespeichert.</p>`}`);
     d.querySelector("#rv-login")?.addEventListener("click", loginView);
@@ -247,9 +248,9 @@ window.Reviews = (() => {
       } catch { return toast("Speichern fehlgeschlagen – bitte später nochmal."); }
       await refresh();
       const after = myStats(), gained = after.xp - before.xp;
-      if (gained > 0) toast(`+${gained} XP! 🎉`, true);
-      if (level(after.xp) > lvBefore) setTimeout(() => toast(`LEVEL UP! ${LEVELS[level(after.xp)].icon} ${LEVELS[level(after.xp)].name}`, true), 1300);
-      BADGES.filter((b) => b.test(after) && !b.test(before)).forEach((b, i) => setTimeout(() => toast(`Neues Abzeichen: ${b.icon} ${b.name}`, true), 2400 + i * 1200));
+      if (gained > 0) toast(`${ico("bolt")} +${gained} XP!`, true);
+      if (level(after.xp) > lvBefore) setTimeout(() => toast(`${ico("level-up")} Level up! ${LEVELS[level(after.xp)].icon} ${LEVELS[level(after.xp)].name}`, true), 1300);
+      BADGES.filter((b) => b.test(after) && !b.test(before)).forEach((b, i) => setTimeout(() => toast(`Neues Abzeichen: ${b.icon} ${esc(b.name)}`, true), 2400 + i * 1200));
       placeView(id);
     });
   }
@@ -258,7 +259,7 @@ window.Reviews = (() => {
   function toast(msg, big) {
     const t = document.createElement("div");
     t.className = "toast" + (big ? " big" : "");
-    t.textContent = msg;
+    t.innerHTML = msg; // Aufrufer escapen Nutzereingaben
     document.body.appendChild(t);
     setTimeout(() => t.classList.add("out"), 2200);
     setTimeout(() => t.remove(), 2800);
@@ -266,9 +267,9 @@ window.Reviews = (() => {
   function updateAccount() {
     const b = document.getElementById("account");
     if (!b) return;
-    if (!user) { b.textContent = "👤 Anmelden"; return; }
+    if (!user) { b.innerHTML = `${ico("user")}<span class="acc-name">Anmelden</span>`; return; }
     const s = myStats(), L = LEVELS[level(s.xp)];
-    b.innerHTML = `${L.icon} <span class="acc-name">${esc(user.username)}</span> · ${s.xp} XP`;
+    b.innerHTML = `${L.icon}<span class="acc-name">${esc(user.username)}</span><span class="acc-xp">${s.xp} XP</span>`;
   }
 
   async function init(cb) {
@@ -280,7 +281,7 @@ window.Reviews = (() => {
     document.getElementById("account").onclick = () => (user ? profileView() : loginView());
     dlg().querySelector(".modal-x").onclick = close;
     dlg().addEventListener("click", (e) => { if (e.target === dlg()) close(); });
-    if (LIVE) sb.auth.onAuthStateChange(async (ev) => { if (ev === "SIGNED_IN" && !user && !booting) { user = await api.session(); await refresh(); if (user) toast(`Willkommen, ${user.username}! 🎉`); } });
+    if (LIVE) sb.auth.onAuthStateChange(async (ev) => { if (ev === "SIGNED_IN" && !user && !booting) { user = await api.session(); await refresh(); if (user) toast(`${ico("user")} Willkommen, ${esc(user.username)}!`); } });
     user = await api.session();
     booting = false;
     await refresh();

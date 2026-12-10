@@ -6,7 +6,7 @@
   <title>Halal in a Map · Wien</title>
   <meta name="description" content="Finde die nächsten Halal-Restaurants in Wien – 100 % halal, Halal-Fleisch oder vegetarisch & Fisch.">
   <meta name="theme-color" content="#0f5132">
-  <link rel="icon" href="assets/reines-gold.png">
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,59 +19,63 @@
 <body>
   <header class="top">
     <div class="brand">
-      <img class="logo" src="assets/reines-gold.png" alt="">
+      <img class="logo" src="assets/icons/logo.svg" alt="">
       <div>
         <h1>Halal in a Map</h1>
         <p class="sub">Wien · Dein Halal-Kompass</p>
       </div>
     </div>
     <div class="topbtns">
-      <button id="account" class="btn acc">👤 Anmelden</button>
-      <button id="locate" class="btn primary">📍 In meiner Nähe</button>
+      <button id="account" class="btn acc"><span class="ico" style="--i:url(assets/icons/ui/user.svg)" aria-hidden="true"></span><span class="acc-name">Anmelden</span></button>
+      <button id="locate" class="btn primary"><span class="ico" style="--i:url(assets/icons/ui/location.svg)" aria-hidden="true"></span><span class="lbl">In meiner Nähe</span></button>
     </div>
   </header>
 
   <nav class="filters" aria-label="Kategorien">
-    <button class="chip t1 active" data-tier="1"><img src="assets/reines-gold.png" alt=""><span>Reines Gold <small>100 % halal · kein Alkohol</small></span></button>
-    <button class="chip t2 active" data-tier="2"><img src="assets/halal-hafen.png" alt=""><span>Halal-Hafen <small>Fleisch halal · evtl. Alkohol</small></span></button>
-    <button class="chip t3 active" data-tier="3"><img src="assets/gruene-oase.png" alt=""><span>Grüne Oase <small>nicht halal · Veggie, Fisch &amp; Asia</small></span></button>
-    <button class="chip t4 active" data-tier="4"><span class="emoji" aria-hidden="true">🛒</span><span>Halal-Basar <small>Halal-Supermärkte</small></span></button>
+    <button class="chip t1 active" data-tier="1"><img src="assets/icons/category/reines-gold.svg" alt=""><span>Reines Gold <small>100 % halal · kein Alkohol</small></span></button>
+    <button class="chip t2 active" data-tier="2"><img src="assets/icons/category/halal-hafen.svg" alt=""><span>Halal-Hafen <small>Fleisch halal · evtl. Alkohol</small></span></button>
+    <button class="chip t3 active" data-tier="3"><img src="assets/icons/category/gruene-oase.svg" alt=""><span>Grüne Oase <small>nicht halal · Veggie, Fisch &amp; Asia</small></span></button>
+    <button class="chip t4 active" data-tier="4"><img src="assets/icons/category/supermarkt.svg" alt=""><span>Halal-Basar <small>Halal-Supermärkte</small></span></button>
   </nav>
 
   <main class="layout">
     <section class="mapwrap" aria-label="Karte">
       <div id="map"></div>
       <div class="hud hud-tr">
-        <button id="theme" class="hudbtn" title="Tag/Nacht">🌙 Nacht</button>
-        <button id="tilt" class="hudbtn" title="3D/2D umschalten">3D/2D</button>
-        <button id="zoom-in" class="hudbtn sq" title="Hineinzoomen">+</button>
-        <button id="zoom-out" class="hudbtn sq" title="Herauszoomen">−</button>
+        <div class="hudgroup">
+          <button id="theme" class="hudbtn" title="Tag/Nacht umschalten" aria-label="Tag/Nacht umschalten"></button>
+          <button id="tilt" class="hudbtn" title="3D/2D umschalten" aria-label="3D/2D umschalten"></button>
+        </div>
+        <div class="hudgroup">
+          <button id="zoom-in" class="hudbtn sq" title="Hineinzoomen" aria-label="Hineinzoomen"><span class="ico" style="--i:url(assets/icons/ui/zoom-in.svg)"></span></button>
+          <button id="zoom-out" class="hudbtn sq" title="Herauszoomen" aria-label="Herauszoomen"><span class="ico" style="--i:url(assets/icons/ui/zoom-out.svg)"></span></button>
+        </div>
       </div>
       <div class="hud hud-bl">
         <div class="radar-ring">
           <div id="radar"></div>
           <div class="radar-sweep"></div>
-          <div class="radar-player">▲</div>
-          <button id="north" class="compass" title="Nach Norden ausrichten"><span id="compass-needle">N</span></button>
+          <div class="radar-player"><span class="ico" style="--i:url(assets/icons/ui/location.svg)"></span></div>
+          <button id="north" class="compass" title="Nach Norden ausrichten" aria-label="Nach Norden ausrichten"><img id="compass-needle" src="assets/icons/ui/compass-needle.svg" alt=""></button>
         </div>
         <div class="keys">WASD bewegen · Q/E drehen · R/F neigen</div>
       </div>
       <div id="waypoint" class="hud waypoint" hidden>
-        <span class="wp-dot"></span><span id="wp-text"></span>
-        <button id="wp-clear" class="hudbtn sq" title="Wegpunkt löschen">✕</button>
+        <span class="wp-ico"><span class="ico" style="--i:url(assets/icons/ui/route.svg)"></span></span><span id="wp-text"></span>
+        <button id="wp-clear" class="hudbtn sq" title="Wegpunkt löschen" aria-label="Wegpunkt löschen"><span class="ico" style="--i:url(assets/icons/ui/close.svg)"></span></button>
       </div>
     </section>
     <aside class="panel">
       <div class="panel-head">
-        <input id="search" type="search" placeholder="Suche: Name, Küche, Straße … (z. B. Sushi, Etsan)" aria-label="Suche">
+        <div class="searchbox"><span class="ico" style="--i:url(assets/icons/ui/search.svg)" aria-hidden="true"></span><input id="search" type="search" placeholder="Suche: Name, Küche, Straße … (z. B. Sushi, Etsan)" aria-label="Suche"></div>
         <p id="status" class="status">Tippe auf „In meiner Nähe“, um die nächsten Lokale zu sehen.</p>
-        <p id="install" class="install" hidden>📲 <b>Als App speichern:</b> <span id="install-text"></span> <button id="install-btn" class="btn primary small" hidden>Installieren</button></p>
+        <p id="install" class="install" hidden><span class="ico" style="--i:url(assets/icons/ui/install.svg)" aria-hidden="true"></span> <b>Als App speichern:</b> <span id="install-text"></span> <button id="install-btn" class="btn primary small" hidden>Installieren</button></p>
       </div>
       <ol id="list" class="list"></ol>
       <footer class="foot">
-        <button id="live" class="btn ghost">🔄 Live-Daten aus OpenStreetMap laden</button>
+        <button id="live" class="btn ghost"><span class="ico" style="--i:url(assets/icons/ui/refresh.svg)" aria-hidden="true"></span> Live-Daten aus OpenStreetMap laden</button>
         <p class="disclaimer">
-          ⚠️ Halal-Status &amp; Alkoholausschank stammen aus Recherche (Zabihah, Halalfoodle, HalalSpy) und
+          Halal-Status &amp; Alkoholausschank stammen aus Recherche (Zabihah, Halalfoodle, HalalSpy) und
           OpenStreetMap. In Österreich gibt es keine einheitliche Pflicht-Zertifizierung – bitte vor Ort
           nachfragen, wenn es dir wichtig ist. Karte: OpenFreeMap · © OpenMapTiles · © OpenStreetMap-Mitwirkende. Routen: FOSSGIS/OSRM.
         </p>
@@ -79,7 +83,7 @@
     </aside>
   </main>
 
-  <dialog id="modal" class="modal"><button class="modal-x" aria-label="Schließen">✕</button><div class="modal-body"></div></dialog>
+  <dialog id="modal" class="modal"><button class="modal-x" aria-label="Schließen"><span class="ico" style="--i:url(assets/icons/ui/close.svg)"></span></button><div class="modal-body"></div></dialog>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js" crossorigin=""></script>

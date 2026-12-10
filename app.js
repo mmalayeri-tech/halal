@@ -1,10 +1,31 @@
 (() => {
   const TIERS = {
-    1: { name: "Reines Gold", desc: "100 % halal · kein Alkohol", img: "assets/reines-gold.png", color: "#d4141f" },
-    2: { name: "Halal-Hafen", desc: "Fleisch halal · Alkohol möglich", img: "assets/halal-hafen.png", color: "#1fb95f" },
-    3: { name: "Grüne Oase", desc: "nicht halal · viel Veggie, Fisch & Asiatisch", img: "assets/gruene-oase.png", color: "#2b8fe0" },
-    4: { name: "Halal-Basar", desc: "Halal-Supermärkte & Fleischhauer", emoji: "🛒", color: "#9b5de5" },
+    1: { key: "reines-gold", name: "Reines Gold", desc: "100 % halal · kein Alkohol", color: "#D9A21C", a: "#FBE08A", edge: "#9C6B05", fg: "#5B3A00" },
+    2: { key: "halal-hafen", name: "Halal-Hafen", desc: "Fleisch halal · Alkohol möglich", color: "#0B8A57", a: "#34D399", edge: "#06623D", fg: "#FFFFFF" },
+    3: { key: "gruene-oase", name: "Grüne Oase", desc: "nicht halal · viel Veggie, Fisch & Asiatisch", color: "#0E9AA7", a: "#4FE0DA", edge: "#076B74", fg: "#FFFFFF" },
+    4: { key: "supermarkt", name: "Halal-Basar", desc: "Halal-Supermärkte & Fleischhauer", color: "#7442C8", a: "#B78BFA", edge: "#4F2A92", fg: "#FFFFFF" },
   };
+  const ICON = "assets/icons/";
+  // Küchen-Symbol je Ort (eigene SVGs unter assets/icons/cuisine)
+  const CUISINE_RULES = [
+    [/sushi|japan/, "sushi"], [/noodle|nudel|ramen|pho\b/, "noodles"], [/pizza/, "pizza"], [/burger/, "burger"],
+    [/chicken|hähnchen|hendl/, "chicken"], [/falafel/, "falafel"], [/schnitzel|kaiserschmarrn|wiener küche|austrian|österreich|viennese|wienerisch|heuriger/, "schnitzel"],
+    [/fish|fisch|seafood|meeres/, "fish"], [/indian|indisch|pakistan|curry|nepal|sri.?lank/, "curry"],
+    [/persian|persisch|iran|arab|leban|libanes|syri|egypt|ägypt|levant|palästin|oriental|middle|zentralasiat|grill|barbecue/, "skewer"],
+    [/kebab|kebap|döner|doner|turkish|türk|bosn|balkan|burek/, "kebab"],
+    [/chinese|chines|asian|asiat|thai|vietnam|korea|dim.?sum|hot.?pot|wok/, "rice"], [/vegan|vegetar|salad|salat/, "leaf"],
+    [/coffee|kaffee|cafe|café|breakfast|frühstück|tea\b/, "coffee"], [/ice.?cream|dessert|eis\b|gelato|cake/, "dessert"],
+    [/bakery|bäcker|bread/, "bakery"], [/sausage|würstel|hot.?dog/, "sausage"],
+  ];
+  const CUISINES = ["restaurant", "basket", ...new Set(CUISINE_RULES.map((x) => x[1]))];
+  const cuisineOf = (p) => {
+    if (p.tier === 4) return "basket";
+    if (p._k) return p._k;
+    const t = `${p.cuisine || ""} ${p.name || ""}`.toLowerCase();
+    return (p._k = (CUISINE_RULES.find(([re]) => re.test(t)) || [0, "restaurant"])[1]);
+  };
+  const ico = (name, cls = "") => `<span class="ico ${cls}" style="--i:url(${ICON}ui/${name}.svg)" aria-hidden="true"></span>`;
+  const cico = (name, cls = "") => `<span class="ico ${cls}" style="--i:url(${ICON}cuisine/${name}.svg)" aria-hidden="true"></span>`;
   const VIENNA = [16.3738, 48.2082]; // [lon, lat]
   const PAGE = 50;
   const DE = { turkish: "türkisch", kebab: "Kebap", pizza: "Pizza", italian_pizza: "Pizza", arab: "arabisch", persian: "persisch",
@@ -28,9 +49,7 @@
 
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const badge = (tier, cls) => TIERS[tier].emoji
-    ? `<span class="${cls} emoji" role="img" aria-label="${TIERS[tier].name}">${TIERS[tier].emoji}</span>`
-    : `<img class="${cls}" src="${TIERS[tier].img}" alt="${TIERS[tier].name}">`;
+  const badge = (tier, cls) => `<img class="${cls}" src="${ICON}category/${TIERS[tier].key}.svg" alt="${TIERS[tier].name}">`;
   function km(a, b) {
     const R = 6371, r = Math.PI / 180;
     const dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r;
@@ -51,37 +70,62 @@
   });
   document.body.dataset.theme = theme;
 
-  // Blips: rundes Abzeichen mit farbigem Ring, auf Canvas gezeichnet
+  // Kartennadeln im Stil moderner Karten-Apps: Kategoriefarbe + Küchen-Symbol, auf Canvas gerendert
   const loadImg = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
-  const blipCache = {};
-  async function blip(tier) {
-    if (blipCache[tier]) return blipCache[tier];
-    const S = 96, c = document.createElement("canvas"); c.width = c.height = S;
-    const g = c.getContext("2d"), t = TIERS[tier];
-    g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 8; g.shadowOffsetY = 3;
-    g.beginPath(); g.arc(S / 2, S / 2, S / 2 - 8, 0, Math.PI * 2); g.fillStyle = t.color; g.fill();
-    g.shadowColor = "transparent";
-    g.beginPath(); g.arc(S / 2, S / 2, S / 2 - 15, 0, Math.PI * 2); g.fillStyle = "#fff"; g.fill();
-    g.save(); g.beginPath(); g.arc(S / 2, S / 2, S / 2 - 17, 0, Math.PI * 2); g.clip();
-    if (t.emoji) {
-      g.font = "44px system-ui, 'Apple Color Emoji', 'Segoe UI Emoji'"; g.textAlign = "center"; g.textBaseline = "middle";
-      g.fillText(t.emoji, S / 2, S / 2 + 3);
-    } else {
-      const im = await loadImg(t.img), r = S / 2 - 17, sc = Math.min((2 * r) / im.width, (2 * r) / im.height) * (tier === 3 ? 1.15 : 0.95);
-      g.drawImage(im, S / 2 - (im.width * sc) / 2, S / 2 - (im.height * sc) / 2, im.width * sc, im.height * sc);
-    }
+  const glyphSrc = {};
+  const glyphImg = async (name, color) => {
+    glyphSrc[name] ||= fetch(`${ICON}cuisine/${name}.svg`).then((r) => r.text());
+    const svg = (await glyphSrc[name]).replace(/currentColor/g, color).replace('stroke-width="1.9"', 'stroke-width="2.2"');
+    return loadImg("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg));
+  };
+  const SHIELD = new Path2D("M12 2.6 19 5.3v5.6c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V5.3z");
+  const CRESCENT = new Path2D("M13.4 7.3a4.7 4.7 0 1 0 3 7.6 3.7 3.7 0 1 1-3-7.6z");
+  async function markerImage(tier, cuisine) {
+    const t = TIERS[tier], W = 88, H = 104, cx = W / 2, cy = 42, R = 32;
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
+    const g = c.getContext("2d");
+    // Kopf + Spitze
+    const head = new Path2D();
+    head.arc(cx, cy, R, Math.PI * 0.62, Math.PI * 2.38);
+    head.lineTo(cx, cy + R + 16);
+    head.closePath();
+    g.save();
+    g.shadowColor = "rgba(0,0,0,.35)"; g.shadowBlur = 10; g.shadowOffsetY = 4;
+    const grad = g.createLinearGradient(0, cy - R, 0, cy + R);
+    grad.addColorStop(0, t.a); grad.addColorStop(1, t.color);
+    g.fillStyle = grad; g.fill(head);
     g.restore();
-    return (blipCache[tier] = g.getImageData(0, 0, S, S));
+    g.lineWidth = 5; g.strokeStyle = "#fff"; g.lineJoin = "round"; g.stroke(head);
+    // Glanz oben
+    const hl = g.createLinearGradient(0, cy - R, 0, cy);
+    hl.addColorStop(0, "rgba(255,255,255,.45)"); hl.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = hl; g.beginPath(); g.ellipse(cx, cy - R * 0.42, R * 0.72, R * 0.45, 0, 0, Math.PI * 2); g.fill();
+    // Glyphe
+    const im = await glyphImg(cuisine, t.fg), sz = 36;
+    g.drawImage(im, cx - sz / 2, cy - sz / 2, sz, sz);
+    // Reines Gold: kleines Schild-Abzeichen mit Halbmond (kein Zertifikat, nur Kategorie)
+    if (tier === 1) {
+      g.save(); g.translate(cx + 12, cy - 38); g.scale(1.4, 1.4);
+      g.fillStyle = "#fff"; g.strokeStyle = "#fff"; g.lineWidth = 3.4; g.stroke(SHIELD); g.fill(SHIELD);
+      const sg = g.createLinearGradient(0, 2, 0, 21); sg.addColorStop(0, t.a); sg.addColorStop(1, t.color);
+      g.fillStyle = sg; g.fill(SHIELD); g.lineWidth = 1; g.strokeStyle = t.edge; g.stroke(SHIELD);
+      g.fillStyle = "#FFF8E1"; g.fill(CRESCENT);
+      g.restore();
+    }
+    return g.getImageData(0, 0, W, H);
   }
 
   const geo = () => ({
     type: "FeatureCollection",
-    features: shown.map((p, i) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p.lon, p.lat] }, properties: { i, tier: p.tier } })),
+    features: shown.map((p, i) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p.lon, p.lat] }, properties: { i, tier: p.tier, m: `m-${p.tier}-${cuisineOf(p)}` } })),
   });
   const routeGeo = () => route || { type: "FeatureCollection", features: [] };
 
   async function setupLayers() {
-    for (const t of [1, 2, 3, 4]) if (!map.hasImage("blip-" + t)) map.addImage("blip-" + t, await blip(t), { pixelRatio: 2 });
+    await Promise.all([1, 2, 3, 4].flatMap((t) => (t === 4 ? ["basket"] : CUISINES.filter((k) => k !== "basket")).map(async (k) => {
+      const id = `m-${t}-${k}`;
+      if (!map.hasImage(id)) { const img = await markerImage(t, k); if (!map.hasImage(id)) map.addImage(id, img, { pixelRatio: 2 }); }
+    })));
     if (!map.getSource("places")) {
       map.addSource("places", { type: "geojson", data: geo(), cluster: true, clusterMaxZoom: 15, clusterRadius: 42 });
       map.addSource("route", { type: "geojson", data: routeGeo() });
@@ -93,15 +137,15 @@
       paint: { "line-color": "#b026ff", "line-width": 6 } });
     map.addLayer({ id: "clusters", type: "circle", source: "places", filter: ["has", "point_count"],
       paint: {
-        "circle-color": night ? "#ffcc00" : "#0f5132", "circle-opacity": 0.9,
-        "circle-radius": ["step", ["get", "point_count"], 16, 10, 20, 40, 26],
-        "circle-stroke-width": 3, "circle-stroke-color": night ? "#2b1d00" : "#ffffff",
+        "circle-color": night ? "#1C1C1E" : "#FFFFFF", "circle-opacity": 0.96,
+        "circle-radius": ["step", ["get", "point_count"], 17, 10, 21, 40, 27],
+        "circle-stroke-width": 3, "circle-stroke-color": night ? "#34D399" : "#0B8A57",
       } });
     map.addLayer({ id: "cluster-count", type: "symbol", source: "places", filter: ["has", "point_count"],
       layout: { "text-field": ["get", "point_count_abbreviated"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-allow-overlap": true },
-      paint: { "text-color": night ? "#1b1200" : "#ffffff" } });
+      paint: { "text-color": night ? "#FFFFFF" : "#0A3F2C" } });
     map.addLayer({ id: "blips", type: "symbol", source: "places", filter: ["!", ["has", "point_count"]],
-      layout: { "icon-image": ["concat", "blip-", ["to-string", ["get", "tier"]]], "icon-size": ["interpolate", ["linear"], ["zoom"], 12, 0.8, 17, 1.15],
+      layout: { "icon-image": ["get", "m"], "icon-anchor": "bottom", "icon-size": ["interpolate", ["linear"], ["zoom"], 12, 0.95, 17, 1.3],
         "icon-allow-overlap": true, "symbol-sort-key": ["-", 5, ["get", "tier"]] } });
   }
   map.on("style.load", setupLayers);
@@ -136,15 +180,15 @@
       ${p.nick ? `<p class="pnick">„${esc(p.nick)}“</p>` : ""}
       <p class="tierline">${badge(p.tier, "tierimg")}<span><b>${t.name}</b><br>${t.desc}</span></p>
       ${Reviews.popupBlock(p)}
-      ${p.cuisine ? `<p>${p.tier === 4 ? "🏪" : "🍽️"} ${esc(de(p.cuisine))}</p>` : ""}
-      ${p.addr ? `<p>📫 ${esc(p.addr)}</p>` : ""}
-      ${p.hours ? `<p>🕒 ${esc(p.hours)}</p>` : ""}
-      ${p.note ? `<p>ℹ️ ${esc(p.note)}</p>` : ""}
+      ${p.cuisine ? `<p class="prow">${cico(cuisineOf(p))}<span>${esc(de(p.cuisine))}</span></p>` : ""}
+      ${p.addr ? `<p class="prow">${ico("pin")}<span>${esc(p.addr)}</span></p>` : ""}
+      ${p.hours ? `<p class="prow">${ico("clock")}<span>${esc(p.hours)}</span></p>` : ""}
+      ${p.note ? `<p class="prow">${ico("info")}<span>${esc(p.note)}</span></p>` : ""}
       <p class="psrc">Quelle: ${esc(p.src)}${me ? ` · ${fmt(p._d)}` : ""}</p>
       <div class="pact">
-        <button class="btn way js-way" data-lat="${p.lat}" data-lon="${p.lon}" data-name="${esc(p.name)}">🟣 Wegpunkt setzen</button>
-        <a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}" target="_blank" rel="noopener">Google Maps</a>
-        ${p.web ? `<a class="btn ghost" href="${esc(p.web)}" target="_blank" rel="noopener">Website</a>` : ""}
+        <button class="btn way js-way" data-lat="${p.lat}" data-lon="${p.lon}" data-name="${esc(p.name)}">${ico("route")} Wegpunkt setzen</button>
+        <a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}" target="_blank" rel="noopener">${ico("map")} Google Maps</a>
+        ${p.web ? `<a class="btn ghost" href="${esc(p.web)}" target="_blank" rel="noopener">${ico("website")} Website</a>` : ""}
       </div>
     </div>`;
   }
@@ -208,7 +252,7 @@
         ${me ? `<span class="dist">${fmt(p._d)}</span>` : ""}</div>
         ${Reviews.cardBadge(p)}
         ${p.nick ? `<div class="nick">„${esc(p.nick)}“</div>` : ""}
-        <div class="meta">${TIERS[p.tier].name}${p.cuisine ? " · " + esc(de(p.cuisine)) : ""}${me ? " · " + walk(p._d) : ""}</div>
+        <div class="meta">${cico(cuisineOf(p), "mi")} ${TIERS[p.tier].name}${p.cuisine ? " · " + esc(de(p.cuisine)) : ""}${me ? " · " + walk(p._d) : ""}</div>
         ${p.addr ? `<div class="meta">${esc(p.addr)}</div>` : ""}</div>`;
       li.onclick = () => {
         map.flyTo({ center: [p.lon, p.lat], zoom: 17, pitch: 60, speed: 1.4 });
@@ -227,7 +271,7 @@
     shown.forEach((p) => c[p.tier]++);
     $("#status").textContent = me
       ? `${shown.length} Orte, nach Entfernung sortiert. Am nächsten: ${shown[0] ? `${shown[0].name} (${fmt(shown[0]._d)})` : "–"}`
-      : `${shown.length} Orte · Reines Gold ${c[1]} · Halal-Hafen ${c[2]} · Grüne Oase ${c[3]} · 🛒 ${c[4]}. Tippe auf „In meiner Nähe“.`;
+      : `${shown.length} Orte · Reines Gold ${c[1]} · Halal-Hafen ${c[2]} · Grüne Oase ${c[3]} · Halal-Basar ${c[4]}. Tippe auf „In meiner Nähe“.`;
   }
 
   // ---------- Standort ----------
@@ -253,7 +297,7 @@
   };
 
   // ---------- HUD-Knöpfe ----------
-  const setThemeBtn = () => ($("#theme").textContent = theme === "tag" ? "🌙 Nacht" : "☀️ Tag");
+  const setThemeBtn = () => ($("#theme").innerHTML = theme === "tag" ? `${ico("night")}<span>Nacht</span>` : `${ico("day")}<span>Tag</span>`);
   setThemeBtn();
   $("#theme").onclick = () => {
     theme = theme === "tag" ? "nacht" : "tag";
@@ -263,6 +307,9 @@
     map.setStyle(gameStyle(theme), { diff: false });
     radar.setStyle(gameStyle(theme, { lite: true }), { diff: false });
   };
+  const setTiltBtn = () => ($("#tilt").innerHTML = map.getPitch() > 10 ? `${ico("2d")}<span>2D</span>` : `${ico("3d")}<span>3D</span>`);
+  map.on("pitchend", setTiltBtn);
+  setTiltBtn();
   $("#tilt").onclick = () => map.easeTo({ pitch: map.getPitch() > 10 ? 0 : 60, duration: 700 });
   $("#north").onclick = () => map.easeTo({ bearing: 0, duration: 600 });
   $("#zoom-in").onclick = () => map.zoomIn();
@@ -307,7 +354,7 @@
   $("#live").onclick = async () => {
     const btn = $("#live");
     btn.disabled = true;
-    btn.textContent = "⏳ Lade Live-Daten …";
+    btn.innerHTML = `${ico("refresh", "spin")} Lade Live-Daten …`;
     const b = "48.11,16.18,48.33,16.58";
     const q = `[out:json][timeout:120];(nwr["diet:halal"~"yes|only"](${b});` +
       `nwr["amenity"="restaurant"]["cuisine"~"vegetarian|vegan|fish|seafood|sushi|japanese|chinese|thai|vietnamese|korean|asian|indian|nepalese|noodle|ramen"](${b});` +
@@ -331,18 +378,18 @@
           fresh.push({
             name: t.name, tier, lat, lon, src: "OpenStreetMap", note: old?.note || "",
             addr: [t["addr:street"], t["addr:housenumber"]].filter(Boolean).join(" "),
-            cuisine: tier === 4 ? t.shop : (t.cuisine || "").replace(/;/g, ", "), nick: old?.nick || "",
+            _k: undefined, cuisine: tier === 4 ? t.shop : (t.cuisine || "").replace(/;/g, ", "), nick: old?.nick || "",
             web: t.website || t["contact:website"] || "", hours: t.opening_hours || "",
           });
         }
         places = [...curated, ...fresh];
         render();
-        btn.textContent = `✅ ${fresh.length} Live-Einträge geladen`;
+        btn.innerHTML = `${ico("check")} ${fresh.length} Live-Einträge geladen`;
         btn.disabled = false;
         return;
       } catch (_) { /* nächsten Server probieren */ }
     }
-    btn.textContent = "❌ Server ausgelastet – später nochmal";
+    btn.innerHTML = `${ico("warning")} Server ausgelastet – später nochmal`;
     btn.disabled = false;
   };
 
@@ -357,7 +404,7 @@
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
   if (!standalone && isIOS) {
     $("#install").hidden = false;
-    $("#install-text").textContent = "In Safari unten auf „Teilen“ (□↑) tippen → „Zum Home-Bildschirm“.";
+    $("#install-text").innerHTML = `In Safari unten auf „Teilen“ ${ico("share")} tippen, dann „Zum Home-Bildschirm“.`;
   }
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
