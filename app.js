@@ -45,6 +45,8 @@
   let me = null;
   let limit = PAGE;
   let theme = localStorage.getItem("theme") || "tag";
+  let three = localStorage.getItem("three") !== "0"; // optionale 3D-Gebäude
+  const tilt = (v) => (three ? v : 0);
   let route = null; // GeoJSON-Linie des Wegpunkts
 
   const $ = (s) => document.querySelector(s);
@@ -61,14 +63,17 @@
 
   // ---------- Karte ----------
   const map = new maplibregl.Map({
-    container: "map", style: gameStyle(theme), center: VIENNA, zoom: 14.2, pitch: 55, bearing: -17,
-    maxPitch: 70, attributionControl: { compact: true },
+    container: "map", style: atlasStyle(theme, { three }), center: VIENNA, zoom: 14.2, pitch: tilt(55), bearing: three ? -17 : 0,
+    minZoom: 9, maxZoom: 19, maxPitch: 70, maxBounds: [[15.6, 47.85], [17.2, 48.55]], renderWorldCopies: false,
+    attributionControl: { compact: true }, cooperativeGestures: false,
   });
   const radar = new maplibregl.Map({
-    container: "radar", style: gameStyle(theme, { lite: true }), center: VIENNA, zoom: 12,
+    container: "radar", style: atlasStyle(theme, { lite: true }), center: VIENNA, zoom: 12,
     interactive: false, attributionControl: false,
   });
   document.body.dataset.theme = theme;
+  map.addControl(new maplibregl.ScaleControl({ unit: "metric", maxWidth: 90 }), "top-left");
+  map.scrollZoom.setWheelZoomRate(1 / 300); // weicheres Zoomen mit Mausrad/Trackpad
 
   // Kartennadeln im Stil moderner Karten-Apps: Kategoriefarbe + Küchen-Symbol, auf Canvas gerendert
   const loadImg = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
@@ -80,40 +85,46 @@
   };
   const SHIELD = new Path2D("M12 2.6 19 5.3v5.6c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V5.3z");
   const CRESCENT = new Path2D("M13.4 7.3a4.7 4.7 0 1 0 3 7.6 3.7 3.7 0 1 1-3-7.6z");
+  // Kartennadel im „Wien Atlas“-Stil: dunkler Rahmen, cremefarbene Kontur, Kategoriefarbe innen, Küchen-Symbol
+  const ATLAS_PIN = new Path2D("M36 2C17 2 3 16 3 35c0 18 17 32 33 43 16-11 33-25 33-43C69 16 55 2 36 2Z");
   async function markerImage(tier, cuisine) {
-    const t = TIERS[tier], W = 88, H = 104, cx = W / 2, cy = 42, R = 32;
+    const t = TIERS[tier], k = 1.25, W = Math.ceil(76 * k), H = Math.ceil(84 * k);
     const c = document.createElement("canvas"); c.width = W; c.height = H;
     const g = c.getContext("2d");
-    // Kopf + Spitze
-    const head = new Path2D();
-    head.arc(cx, cy, R, Math.PI * 0.62, Math.PI * 2.38);
-    head.lineTo(cx, cy + R + 16);
-    head.closePath();
-    g.save();
-    g.shadowColor = "rgba(0,0,0,.35)"; g.shadowBlur = 10; g.shadowOffsetY = 4;
-    const grad = g.createLinearGradient(0, cy - R, 0, cy + R);
-    grad.addColorStop(0, t.a); grad.addColorStop(1, t.color);
-    g.fillStyle = grad; g.fill(head);
-    g.restore();
-    g.lineWidth = 5; g.strokeStyle = "#fff"; g.lineJoin = "round"; g.stroke(head);
-    // Glanz oben
-    const hl = g.createLinearGradient(0, cy - R, 0, cy);
-    hl.addColorStop(0, "rgba(255,255,255,.45)"); hl.addColorStop(1, "rgba(255,255,255,0)");
-    g.fillStyle = hl; g.beginPath(); g.ellipse(cx, cy - R * 0.42, R * 0.72, R * 0.45, 0, 0, Math.PI * 2); g.fill();
-    // Glyphe
-    const im = await glyphImg(cuisine, t.fg), sz = 36;
-    g.drawImage(im, cx - sz / 2, cy - sz / 2, sz, sz);
-    // Reines Gold: kleines Schild-Abzeichen mit Halbmond (kein Zertifikat, nur Kategorie)
-    if (tier === 1) {
-      g.save(); g.translate(cx + 12, cy - 38); g.scale(1.4, 1.4);
-      g.fillStyle = "#fff"; g.strokeStyle = "#fff"; g.lineWidth = 3.4; g.stroke(SHIELD); g.fill(SHIELD);
+    g.save(); g.translate(2 * k, 1 * k); g.scale(k, k);
+    g.shadowColor = "rgba(0,0,0,.4)"; g.shadowBlur = 6; g.shadowOffsetY = 3;
+    g.fillStyle = "#172e38"; g.fill(ATLAS_PIN);
+    g.shadowColor = "transparent";
+    g.lineWidth = 2.5; g.strokeStyle = "#f9e4b7"; g.stroke(ATLAS_PIN);
+    const grad = g.createLinearGradient(0, 7, 0, 61); grad.addColorStop(0, t.a); grad.addColorStop(1, t.color);
+    g.beginPath(); g.arc(36, 34, 27, 0, Math.PI * 2); g.fillStyle = grad; g.fill();
+    g.lineWidth = 1; g.strokeStyle = "#f9e4b7"; g.stroke();
+    const im = await glyphImg(cuisine, tier === 1 ? t.fg : "#fff3d4"), sz = 32;
+    g.drawImage(im, 36 - sz / 2, 34 - sz / 2, sz, sz);
+    if (tier === 1) { // Reines Gold: kleines Schild mit Halbmond (Kategorie, kein Zertifikat)
+      g.save(); g.translate(48, -1); g.scale(1.05, 1.05);
+      g.lineWidth = 3.4; g.strokeStyle = "#172e38"; g.stroke(SHIELD);
       const sg = g.createLinearGradient(0, 2, 0, 21); sg.addColorStop(0, t.a); sg.addColorStop(1, t.color);
-      g.fillStyle = sg; g.fill(SHIELD); g.lineWidth = 1; g.strokeStyle = t.edge; g.stroke(SHIELD);
-      g.fillStyle = "#FFF8E1"; g.fill(CRESCENT);
-      g.restore();
+      g.fillStyle = sg; g.fill(SHIELD); g.lineWidth = 1; g.strokeStyle = "#f9e4b7"; g.stroke(SHIELD);
+      g.fillStyle = "#FFF8E1"; g.fill(CRESCENT); g.restore();
     }
+    g.restore();
     return g.getImageData(0, 0, W, H);
   }
+
+  // Orientierungspunkte mit den Atlas-SVG-Pins (Koordinaten aus OpenStreetMap)
+  const LANDMARKS = [
+    ["Stephansdom", 16.37313, 48.20849, "cathedral"], ["Karlskirche", 16.3719, 48.19828, "cathedral"],
+    ["Hofburg", 16.36563, 48.20633, "palace"], ["Schloss Schönbrunn", 16.31157, 48.18499, "palace"],
+    ["Oberes Belvedere", 16.38089, 48.19154, "palace"], ["Naturhistorisches Museum", 16.35976, 48.20527, "museum"],
+    ["Riesenrad", 16.39591, 48.21674, "wheel"], ["Donauturm", 16.41005, 48.24024, "tower"],
+    ["Wien Hauptbahnhof", 16.37794, 48.18499, "train"], ["Wien Westbahnhof", 16.33628, 48.19654, "train"],
+    ["Kahlenberg", 16.33307, 48.27634, "mountain"], ["Islamisches Zentrum Wien (Moschee)", 16.39786, 48.24514, "mosque"],
+    ["Flughafen Wien", 16.5849, 48.105, "airport"],
+  ];
+  const landmarkGeo = { type: "FeatureCollection", features: LANDMARKS.map(([name, lon, lat, icon]) =>
+    ({ type: "Feature", geometry: { type: "Point", coordinates: [lon, lat] }, properties: { name, icon: "lm-" + icon } })) };
+  const atlasImg = (icon) => new Promise((ok, no) => { const i = new Image(76 * 1.5, 84 * 1.5); i.onload = () => ok(i); i.onerror = no; i.src = `${ICON}atlas/${icon}.svg`; });
 
   const geo = () => ({
     type: "FeatureCollection",
@@ -126,26 +137,36 @@
       const id = `m-${t}-${k}`;
       if (!map.hasImage(id)) { const img = await markerImage(t, k); if (!map.hasImage(id)) map.addImage(id, img, { pixelRatio: 2 }); }
     })));
+    await Promise.all([...new Set(LANDMARKS.map((l) => l[3]))].map(async (icon) => {
+      if (map.hasImage("lm-" + icon)) return;
+      try { const im = await atlasImg(icon); if (!map.hasImage("lm-" + icon)) map.addImage("lm-" + icon, im, { pixelRatio: 3 }); } catch {}
+    }));
+    if (!map.getSource("landmarks")) map.addSource("landmarks", { type: "geojson", data: landmarkGeo });
     if (!map.getSource("places")) {
       map.addSource("places", { type: "geojson", data: geo(), cluster: true, clusterMaxZoom: 15, clusterRadius: 42 });
       map.addSource("route", { type: "geojson", data: routeGeo() });
     }
-    const night = theme === "nacht";
+    const night = theme === "nacht", P = ATLAS_PALETTE[theme];
+    map.addLayer({ id: "landmarks", type: "symbol", source: "landmarks", minzoom: 11,
+      layout: { "icon-image": ["get", "icon"], "icon-anchor": "bottom", "icon-size": ["interpolate", ["linear"], ["zoom"], 11, 0.6, 16, 0.9],
+        "text-field": ["step", ["zoom"], "", 13.5, ["get", "name"]], "text-font": ["Noto Sans Bold"], "text-size": 11, "text-anchor": "top", "text-offset": [0, 0.3],
+        "text-optional": true, "icon-allow-overlap": false },
+      paint: { "text-color": P.text, "text-halo-color": P.halo, "text-halo-width": 1.6 } });
     map.addLayer({ id: "route-glow", type: "line", source: "route", layout: { "line-cap": "round", "line-join": "round" },
       paint: { "line-color": "#c13cff", "line-width": 14, "line-opacity": 0.35, "line-blur": 6 } });
     map.addLayer({ id: "route-line", type: "line", source: "route", layout: { "line-cap": "round", "line-join": "round" },
       paint: { "line-color": "#b026ff", "line-width": 6 } });
     map.addLayer({ id: "clusters", type: "circle", source: "places", filter: ["has", "point_count"],
       paint: {
-        "circle-color": night ? "#1C1C1E" : "#FFFFFF", "circle-opacity": 0.96,
+        "circle-color": "#172e38", "circle-opacity": 0.95,
         "circle-radius": ["step", ["get", "point_count"], 17, 10, 21, 40, 27],
-        "circle-stroke-width": 3, "circle-stroke-color": night ? "#34D399" : "#0B8A57",
+        "circle-stroke-width": 2.5, "circle-stroke-color": "#f9e4b7",
       } });
     map.addLayer({ id: "cluster-count", type: "symbol", source: "places", filter: ["has", "point_count"],
       layout: { "text-field": ["get", "point_count_abbreviated"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-allow-overlap": true },
-      paint: { "text-color": night ? "#FFFFFF" : "#0A3F2C" } });
+      paint: { "text-color": "#ffcf80" } });
     map.addLayer({ id: "blips", type: "symbol", source: "places", filter: ["!", ["has", "point_count"]],
-      layout: { "icon-image": ["get", "m"], "icon-anchor": "bottom", "icon-size": ["interpolate", ["linear"], ["zoom"], 12, 0.95, 17, 1.3],
+      layout: { "icon-image": ["get", "m"], "icon-anchor": "bottom", "icon-size": ["interpolate", ["linear"], ["zoom"], 12, 0.85, 17, 1.15],
         "icon-allow-overlap": true, "symbol-sort-key": ["-", 5, ["get", "tier"]] } });
   }
   map.on("style.load", setupLayers);
@@ -194,13 +215,18 @@
   }
   const openPlace = (p) => popup.setLngLat([p.lon, p.lat]).setHTML(popupHtml(p)).addTo(map);
   map.on("click", "blips", (e) => !picking && openPlace(shown[e.features[0].properties.i]));
+  map.on("click", "landmarks", (e) => {
+    if (picking || map.queryRenderedFeatures(e.point, { layers: ["blips", "clusters"] }).length) return;
+    const f = e.features[0];
+    new maplibregl.Popup({ offset: 30 }).setLngLat(f.geometry.coordinates).setHTML(`<div class="popup"><h3>${esc(f.properties.name)}</h3><p class="muted">Orientierungspunkt</p></div>`).addTo(map);
+  });
   map.on("click", "clusters", async (e) => {
     if (picking) return;
     const f = e.features[0];
     const z = await map.getSource("places").getClusterExpansionZoom(f.properties.cluster_id);
     map.easeTo({ center: f.geometry.coordinates, zoom: z + 0.3 });
   });
-  for (const l of ["blips", "clusters"]) {
+  for (const l of ["blips", "clusters", "landmarks"]) {
     map.on("mouseenter", l, () => (map.getCanvas().style.cursor = "pointer"));
     map.on("mouseleave", l, () => (map.getCanvas().style.cursor = ""));
   }
@@ -219,7 +245,7 @@
       $("#wp-text").innerHTML = `<b>${esc(name)}</b> · ${fmt(rt.distance / 1000)} · ${Math.max(1, Math.round(rt.duration / 60))} Min. zu Fuß${me ? "" : " <small>(ab Kartenmitte)</small>"}`;
       const b = new maplibregl.LngLatBounds();
       rt.geometry.coordinates.forEach((c) => b.extend(c));
-      map.fitBounds(b, { padding: 80, pitch: 50, maxZoom: 17 });
+      map.fitBounds(b, { padding: 80, pitch: tilt(50), maxZoom: 17 });
       popup.remove();
     } catch {
       $("#wp-text").textContent = "Route konnte nicht berechnet werden – später nochmal.";
@@ -256,7 +282,7 @@
         <div class="meta">${cico(cuisineOf(p), "mi")} ${TIERS[p.tier].name}${p.cuisine ? " · " + esc(de(p.cuisine)) : ""}${me ? " · " + walk(p._d) : ""}</div>
         ${p.addr ? `<div class="meta">${esc(p.addr)}</div>` : ""}</div>`;
       li.onclick = () => {
-        map.flyTo({ center: [p.lon, p.lat], zoom: 17, pitch: 60, speed: 1.4 });
+        map.flyTo({ center: [p.lon, p.lat], zoom: 17, pitch: tilt(60), speed: 1.2, curve: 1.3 });
         map.once("moveend", () => openPlace(p));
         if (matchMedia("(max-width: 800px)").matches) window.scrollTo({ top: 0, behavior: "smooth" });
       };
@@ -287,7 +313,7 @@
     if (!fit) return;
     const b = new maplibregl.LngLatBounds([lon, lat], [lon, lat]);
     shown.slice(0, 5).forEach((p) => b.extend([p.lon, p.lat]));
-    map.fitBounds(b, { padding: 90, pitch: 55, maxZoom: 16.5 });
+    map.fitBounds(b, { padding: 90, pitch: tilt(55), maxZoom: 16.5 });
   }
   // Marker verschieben = Standort korrigieren
   meMarker.on("dragend", () => { const l = meMarker.getLngLat(); setMe(l.lat, l.lng, false); });
@@ -323,13 +349,24 @@
     localStorage.setItem("theme", theme);
     document.body.dataset.theme = theme;
     setThemeBtn();
-    map.setStyle(gameStyle(theme), { diff: false });
-    radar.setStyle(gameStyle(theme, { lite: true }), { diff: false });
+    map.setStyle(atlasStyle(theme, { three }), { diff: false });
+    radar.setStyle(atlasStyle(theme, { lite: true }), { diff: false });
   };
-  const setTiltBtn = () => ($("#tilt").innerHTML = map.getPitch() > 10 ? `${ico("2d")}<span>2D</span>` : `${ico("3d")}<span>3D</span>`);
-  map.on("pitchend", setTiltBtn);
+  const setTiltBtn = () => {
+    $("#tilt").innerHTML = three ? `${ico("2d")}<span>2D</span>` : `${ico("3d")}<span>3D</span>`;
+    $("#tilt").setAttribute("aria-pressed", String(three));
+  };
   setTiltBtn();
-  $("#tilt").onclick = () => map.easeTo({ pitch: map.getPitch() > 10 ? 0 : 60, duration: 700 });
+  $("#tilt").onclick = () => {
+    three = !three;
+    localStorage.setItem("three", three ? "1" : "0");
+    if (map.getLayer("building-3d")) {
+      map.setLayoutProperty("building-3d", "visibility", three ? "visible" : "none");
+      map.setLayoutProperty("building-flat", "visibility", three ? "none" : "visible");
+    }
+    map.easeTo({ pitch: three ? 60 : 0, bearing: three ? map.getBearing() : 0, zoom: three ? Math.max(map.getZoom(), 15) : map.getZoom(), duration: 900 });
+    setTiltBtn();
+  };
   $("#north").onclick = () => map.easeTo({ bearing: 0, duration: 600 });
   $("#zoom-in").onclick = () => map.zoomIn();
   $("#zoom-out").onclick = () => map.zoomOut();

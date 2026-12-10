@@ -68,3 +68,11 @@ Dann <http://localhost:8000> öffnen. Live: **<https://mmalayeri-tech.github.io/
 > veraltet sein. Wenn es dir wichtig ist, frag bitte vor Ort nach. Korrekturen sind sehr willkommen (Issue oder PR).
 
 Karten & Daten © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende (ODbL).
+
+## Kartendesign „Wien Atlas“
+- Kartenstil: `mapstyle.js` (`atlasStyle`) – Tag- und Nachtpalette aus dem Wien-Atlas-Paket, angewendet auf echte OpenStreetMap-Vektordaten (OpenFreeMap, OpenMapTiles-Schema). Keine Bildtexturen, keine erfundenen Straßen.
+- Gebäude: 2D-Grundrisse oder optionale 3D-Gebäude aus OSM-Höhenangaben (Schalter 3D/2D, wird gespeichert).
+- Orientierungspunkte mit den Atlas-SVG-Pins (`assets/icons/atlas/`), Koordinaten per OpenStreetMap/Nominatim geprüft.
+- Restaurant-Pins im Atlas-Rahmen mit Kategoriefarbe und eigenem Küchen-Symbol.
+- Der Atlas-Pin `halal.svg` enthält den Schriftzug „HALAL“ und wird bewusst nicht als Kategorie-Markierung verwendet, damit nichts wie ein Zertifikat wirkt.
+- Kartendaten: © OpenStreetMap-Mitwirkende (ODbL), OpenMapTiles, OpenFreeMap – https://www.openstreetmap.org/copyright

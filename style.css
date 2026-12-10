@@ -249,3 +249,28 @@ body[data-theme="nacht"] .popup a { color: #6EE7B7; }
 .pickhint > .ico { width: 18px; height: 18px; }
 .pickhint .hudbtn { color: #fff; min-width: 34px; height: 34px; width: 34px; }
 .me { cursor: grab; }
+
+/* ---------- „Wien Atlas“-Design: Petrol, Creme & Gold, passend zu Karte und Pins ---------- */
+:root { --atlas: #172c35; --atlas-2: #1f3d46; --atlas-line: #53686c; --atlas-gold: #ffcf80; --atlas-cream: #f9e4b7; }
+.top, body[data-theme="nacht"] .top { background: linear-gradient(120deg, var(--atlas), var(--atlas-2)); border-bottom: 1px solid var(--atlas-line); }
+body[data-theme="nacht"] .top { background: linear-gradient(120deg, #0f1e25, var(--atlas)); }
+.top h1 { letter-spacing: -.3px; font-weight: 800; }
+.top h1::before { content: "WIEN ATLAS · "; font-size: 10px; letter-spacing: 3px; color: var(--atlas-gold); font-weight: 800; vertical-align: 3px; }
+.btn.primary { background: var(--atlas-gold); color: var(--atlas); }
+.btn.acc { background: rgba(255,255,255,.08); color: #f4efe4; border: 1px solid var(--atlas-line); }
+.mapwrap { background: #dedbd0; }
+body[data-theme="nacht"] .mapwrap { background: #22343d; }
+.radar-ring { border-color: var(--atlas-cream) !important; box-shadow: 0 0 0 3px var(--atlas), 0 8px 24px rgba(0,0,0,.35) !important; }
+.hud-br { bottom: 64px; }
+.maplibregl-ctrl-scale { background: rgba(23,44,53,.78); color: #f4efe4; border-color: var(--atlas-cream); font-size: 10px; border-radius: 0 0 4px 4px; }
+body[data-theme="nacht"] { --glass: rgba(23,44,53,.82); --glass-line: rgba(249,228,183,.2); --glass-ink: #f4efe4; }
+body[data-theme="nacht"] .maplibregl-popup-content { background: #142934; border: 1px solid var(--atlas-line); }
+body[data-theme="nacht"] .maplibregl-popup-anchor-top .maplibregl-popup-tip { border-bottom-color: #142934; }
+body[data-theme="nacht"] .maplibregl-popup-anchor-bottom .maplibregl-popup-tip { border-top-color: #142934; }
+body[data-theme="nacht"] { --bg: #10222a; --card: #172c35; --ink: #f4efe4; --muted: #a9bec0; --line: #2d464e; }
+body[data-theme="nacht"] .filters, body[data-theme="nacht"] .chip, body[data-theme="nacht"] #search { background: #142934; }
+body[data-theme="nacht"] .popup a { color: var(--atlas-gold); }
+.hudbtn[aria-pressed="true"] { color: #b7791f; }
+body[data-theme="nacht"] .hudbtn[aria-pressed="true"] { color: var(--atlas-gold); }
+@media (max-width: 800px) { .top h1::before { display: none; } }
+.maplibregl-ctrl-top-left .maplibregl-ctrl-scale { margin: 10px 0 0 10px; }
