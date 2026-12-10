@@ -8,9 +8,9 @@
   const ICON = "assets/icons/";
   // Küchen-Symbol je Ort (eigene SVGs unter assets/icons/cuisine)
   const CUISINE_RULES = [
-    [/sushi|japan/, "sushi"], [/noodle|nudel|ramen|pho\b/, "noodles"], [/pizza/, "pizza"], [/burger/, "burger"],
-    [/chicken|hähnchen|hendl/, "chicken"], [/falafel/, "falafel"], [/schnitzel|kaiserschmarrn|wiener küche|austrian|österreich|viennese|wienerisch|heuriger/, "schnitzel"],
-    [/fish|fisch|seafood|meeres/, "fish"], [/indian|indisch|pakistan|curry|nepal|sri.?lank/, "curry"],
+    [/schmarrn|palatschink|strudel/, "dessert"], [/sushi|japan/, "sushi"], [/noodle|nudel|ramen|pho\b/, "noodles"], [/pizza/, "pizza"], [/burger/, "burger"],
+    [/chicken|hähnchen|hendl/, "chicken"], [/falafel/, "falafel"], [/fish|fisch|seafood|meeres/, "fish"],
+    [/schnitzel|wiener küche|austrian|österreich|viennese|wienerisch|heuriger/, "schnitzel"], [/indian|indisch|pakistan|curry|nepal|sri.?lank/, "curry"],
     [/persian|persisch|iran|arab|leban|libanes|syri|egypt|ägypt|levant|palästin|oriental|middle|zentralasiat|grill|barbecue/, "skewer"],
     [/kebab|kebap|döner|doner|turkish|türk|bosn|balkan|burek/, "kebab"],
     [/chinese|chines|asian|asiat|thai|vietnam|korea|dim.?sum|hot.?pot|wok/, "rice"], [/vegan|vegetar|salad|salat/, "leaf"],

@@ -27,6 +27,18 @@ CURATED = [
  dict(name="Asia Haus Hui Chun Yuan", tier=3, lat=48.193195, lon=16.3194489, addr="Felberstraße 108, 1150 Wien", cuisine="Chinesisch", note="Halal-Angabe nur auf einem Portal – unbestätigt."),
  dict(name="Swing Kitchen", tier=3, lat=48.2112102, lon=16.3786622, addr="Schwedenplatz 3-4, 1010 Wien", cuisine="Vegane Burger", note="100 % vegan, kein Fleisch."),
  dict(name="Swing Kitchen", tier=3, lat=48.1971811, lon=16.3438398, addr="Schottenfeldgasse 3, 1070 Wien", cuisine="Vegane Burger", note="100 % vegan, kein Fleisch."),
+ # Kaiser's – Kaiser'schmarrn (Nutzerwunsch): Kaiserschmarrn ohne Alkohol
+ dict(name="Kaiser's – Kaiser'schmarrn", tier=3, lat=48.2113006, lon=16.3778752, addr="Franz-Josefs-Kai 13, 1010 Wien", cuisine="Kaiserschmarrn, österreichisch", web="https://kaisers-original.com/", note="Kaiserschmarrn-Spezialist, laut Lokal ohne Alkohol (auch ohne Rosinen möglich). Vegetarisch, nicht halal-zertifiziert."),
+ dict(name="Kaiser's – Kaiser'schmarrn", tier=3, lat=48.1962145, lon=16.3423306, addr="Mariahilfer Straße 119, 1070 Wien", cuisine="Kaiserschmarrn, österreichisch", web="https://kaisers-original.com/", note="Kaiserschmarrn-Spezialist, laut Lokal ohne Alkohol (auch ohne Rosinen möglich). Vegetarisch, nicht halal-zertifiziert."),
+ dict(name="Kaiser's – Kaiser'schmarrn", tier=3, lat=48.1804312, lon=16.3758922, addr="Favoritenstraße 83, 1100 Wien", cuisine="Kaiserschmarrn, österreichisch", web="https://kaisers-original.com/", note="Kaiserschmarrn-Spezialist, laut Lokal ohne Alkohol (auch ohne Rosinen möglich). Vegetarisch, nicht halal-zertifiziert."),
+ dict(name="Kaiser's – Kaiser'schmarrn", tier=3, lat=48.1834800, lon=16.3746785, addr="Favoritenstraße, 1100 Wien", cuisine="Kaiserschmarrn, österreichisch", web="https://kaisers-original.com/", note="Kaiserschmarrn-Spezialist, laut Lokal ohne Alkohol (auch ohne Rosinen möglich). Vegetarisch, nicht halal-zertifiziert."),
+ dict(name="Kaiser's – Kaiser'schmarrn", tier=3, lat=48.2404445, lon=16.3853429, addr="Wehlistraße, 1200 Wien", cuisine="Kaiserschmarrn, österreichisch", web="https://kaisers-original.com/", note="Kaiserschmarrn-Spezialist, laut Lokal ohne Alkohol (auch ohne Rosinen möglich). Vegetarisch, nicht halal-zertifiziert."),
+ dict(name="Kaiser's – Kaiser'schmarrn", tier=3, lat=48.2428281, lon=16.4349819, addr="Wagramer Straße 94 (Donauzentrum), 1220 Wien", cuisine="Kaiserschmarrn, österreichisch", web="https://kaisers-original.com/", note="Kaiserschmarrn-Spezialist, laut Lokal ohne Alkohol (auch ohne Rosinen möglich). Vegetarisch, nicht halal-zertifiziert."),
+ # Österreichische Fischlokale
+ dict(name="Gasthaus Birner", tier=3, lat=48.2505348, lon=16.4043571, addr="An der oberen Alten Donau 46, 1210 Wien", cuisine="Fisch, österreichisch", note="Traditionsgasthaus an der Alten Donau mit Fischgerichten. Nicht halal, Alkohol im Ausschank."),
+ dict(name="LieblingsFisch!", tier=3, lat=48.2175560, lon=16.3771804, addr="Haidgasse, 1020 Wien", cuisine="Fisch", note="Fischhandlung mit Snacks und einfachen Fischgerichten (Karmeliterviertel)."),
+ dict(name="Goldfisch", tier=3, lat=48.2065164, lon=16.3521930, addr="Lerchenfelder Straße, 1070 Wien", cuisine="Fisch, Meeresfrüchte", note="Fischlokal & Fischhandel."),
+ dict(name="Fisch Gruber", tier=3, lat=48.1995866, lon=16.3656366, addr="Naschmarkt, 1060 Wien", cuisine="Fisch, Meeresfrüchte", note="Fischstand am Naschmarkt mit Imbiss."),
 ]
 
 NICK = {  # kreative Spitznamen nach Küche
@@ -53,7 +65,8 @@ CUR_NICK = {"Döner'ci":"Der Favoritner Fleischmeister","Berliner Döner":"Spree
  "Jasmin Al Sham":"Damaskus-Duft","Mazaj":"Meidlinger Mezze-Magie","Pars":"Persischer Teppich der Teller","Der Wiener Deewan":"Curry nach Herzenslust",
  "Kent":"Kebap-Kathedrale","Indien Village":"Lamm-Lagune","Levante":"Schnitzel aus dem Morgenland","Tian":"Himmlisches Grün","Swing Kitchen":"Vegane Burger-Bühne",
  "Malak Al-Aqsa":"Floridsdorfer Falafel-Festung","Schesch Besch":"Seidenstraßen-Schmaus","Zushi Market":"Halal-Sushi-Karussell",
- "Tat Schnitzel":"Prager Panier-Paradies","Noodle King":"König der Nudeln","Asia Restaurant Yang":"Yin & Yang vom Wok","Asia Haus Hui Chun Yuan":"Drachen-Dampfgarten"}
+ "Tat Schnitzel":"Prager Panier-Paradies","Noodle King":"König der Nudeln","Asia Restaurant Yang":"Yin & Yang vom Wok","Asia Haus Hui Chun Yuan":"Drachen-Dampfgarten",
+ "Kaiser's – Kaiser'schmarrn":"Schmarrn-Thron des Kaisers","Gasthaus Birner":"Zander vom Donauufer","LieblingsFisch!":"Fischers Liebling","Goldfisch":"Goldene Flosse","Fisch Gruber":"Naschmarkt-Netz"}
 
 def nick(name, cuisine):
     h = int(hashlib.md5(name.encode()).hexdigest(), 16)
