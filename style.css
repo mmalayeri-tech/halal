@@ -327,3 +327,17 @@ body[data-theme="nacht"] .hudbtn[aria-pressed="true"] { color: var(--atlas-gold)
 .guarantee { margin: 10px 0 6px; padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.45;
   background: rgba(217,162,28,.13); border-left: 4px solid var(--t1); color: var(--ink); }
 body[data-theme="nacht"] .guarantee { background: rgba(255,207,128,.1); }
+
+/* Anleitung „Als App aufs Handy“ */
+.howto-foot { width: 100%; margin-top: 8px; }
+.howto h2 { display: flex; gap: 8px; align-items: center; margin: 0 40px 4px 0; font-size: 20px; }
+.howto .center { text-align: center; margin: 6px 0 0; }
+.htabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 12px 0; background: rgba(127,127,127,.12); padding: 4px; border-radius: 12px; }
+.htabs button { border: 0; background: transparent; padding: 10px; border-radius: 9px; font: inherit; font-weight: 700; color: var(--ink); cursor: pointer; }
+.htabs button.on { background: var(--card, #fff); box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.hsteps { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-direction: column; gap: 10px; }
+.hsteps li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.45; }
+.hsteps small { display: block; margin-top: 3px; font-size: 13px; opacity: .75; }
+.hsteps .ico { vertical-align: -0.25em; }
+.hnum { flex: 0 0 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; background: var(--t2); }
+body[data-theme="nacht"] .htabs button.on { background: #1d3a47; }

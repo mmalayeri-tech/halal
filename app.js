@@ -542,16 +542,54 @@
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  if (!standalone && isIOS) {
-    $("#install").hidden = false;
-    $("#install-text").innerHTML = `In Safari unten auf „Teilen“ ${ico("share")} tippen, dann „Zum Home-Bildschirm“.`;
-  }
+  const isAndroid = /android/i.test(navigator.userAgent);
+  let installEvt = null;
+  if (!standalone && (isIOS || isAndroid)) $("#install").hidden = false;
+  if (standalone) document.querySelectorAll(".howto-foot").forEach((b) => (b.hidden = true));
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
+    installEvt = e;
     $("#install").hidden = false;
-    $("#install-text").textContent = "Halal Wien auf deinen Startbildschirm legen.";
     const b = $("#install-btn");
     b.hidden = false;
     b.onclick = async () => { e.prompt(); await e.userChoice; $("#install").hidden = true; };
   });
+
+  // ---------- Ganz einfache Anleitung: Seite als App aufs Handy ----------
+  const STEPS = {
+    iphone: [
+      ["Öffne diese Seite in <b>Safari</b> (der blaue Kompass).", "Bist du gerade in Instagram, WhatsApp oder TikTok? Dann zuerst auf <b>⋯</b> bzw. <b>Teilen</b> tippen und <b>„In Safari öffnen“</b> wählen."],
+      [`Tippe unten auf das <b>Teilen-Symbol</b> ${ico("share")} – das Quadrat mit dem Pfeil nach oben.`, "Siehst du keine Leiste? Einmal kurz nach oben wischen, dann erscheint sie."],
+      ["Wische im Menü etwas nach unten und tippe auf <b>„Zum Home-Bildschirm“</b>.", "Steht es nicht da? Ganz unten auf <b>„Aktionen bearbeiten“</b> tippen und es hinzufügen."],
+      ["Tippe oben rechts auf <b>„Hinzufügen“</b>.", ""],
+      ["<b>Fertig!</b> Auf deinem Home-Bildschirm ist jetzt das grüne Halal-in-a-Map-Symbol. Einfach antippen – öffnet sich wie eine normale App.", ""],
+    ],
+    android: [
+      ["Öffne diese Seite in <b>Google Chrome</b>.", "Bist du gerade in Instagram, WhatsApp oder TikTok? Dann oben rechts auf <b>⋮</b> tippen und <b>„In Chrome öffnen“</b> wählen."],
+      ["Tippe oben rechts auf die <b>drei Punkte ⋮</b>.", ""],
+      ["Tippe auf <b>„App installieren“</b> oder <b>„Zum Startbildschirm hinzufügen“</b>.", ""],
+      ["Bestätige mit <b>„Installieren“</b>.", ""],
+      ["<b>Fertig!</b> Das grüne Halal-in-a-Map-Symbol ist jetzt bei deinen Apps. Einfach antippen.", ""],
+    ],
+  };
+  function openHowto(which) {
+    const d = $("#modal"), os = which || (isAndroid ? "android" : "iphone");
+    const steps = STEPS[os].map(([t, h], i) => `<li><span class="hnum">${i + 1}</span><div>${t}${h ? `<small>${h}</small>` : ""}</div></li>`).join("");
+    d.querySelector(".modal-body").innerHTML = `<div class="howto">
+      <h2>${ico("install")} Als App aufs Handy</h2>
+      <p class="muted">Kostenlos · kein App Store nötig · dauert 30 Sekunden</p>
+      <div class="htabs" role="tablist">
+        <button role="tab" class="${os === "iphone" ? "on" : ""}" data-os="iphone" aria-selected="${os === "iphone"}">iPhone</button>
+        <button role="tab" class="${os === "android" ? "on" : ""}" data-os="android" aria-selected="${os === "android"}">Android</button>
+      </div>
+      ${os === "android" && installEvt ? `<button class="btn primary wide js-direct">${ico("install")} Jetzt direkt installieren</button><p class="muted center">…oder so:</p>` : ""}
+      <ol class="hsteps">${steps}</ol>
+    </div>`;
+    d.querySelectorAll(".htabs button").forEach((b) => (b.onclick = () => openHowto(b.dataset.os)));
+    const dir = d.querySelector(".js-direct");
+    if (dir) dir.onclick = async () => { installEvt.prompt(); await installEvt.userChoice; d.close(); };
+    d.querySelector(".modal-x").onclick = () => d.close();
+    if (!d.open) d.showModal();
+  }
+  document.addEventListener("click", (e) => { if (e.target.closest(".js-howto")) openHowto(); });
 })();
