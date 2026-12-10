@@ -1,0 +1,492 @@
+[
+ {
+  "pc": "1010",
+  "name": "Ali Grillhouse",
+  "addr": "Operngasse 14",
+  "cuisine": "Turkish",
+  "status": "A",
+  "lat": 48.2019544,
+  "lon": 16.3674133,
+  "found": "Ali Ocakbaşi, 14, Operngasse, Katastralgemeinde Innere Stadt, Innere S"
+ },
+ {
+  "pc": "1010",
+  "name": "Al Fayrooz",
+  "addr": "Universitätsring 8",
+  "cuisine": "Lebanese",
+  "status": "B",
+  "lat": 48.2121007,
+  "lon": 16.361668,
+  "found": "epunkt GmbH, 8, Universitätsring, Regierungsviertel, Katastralgemeinde"
+ },
+ {
+  "pc": "1010",
+  "name": "Hamama",
+  "addr": "Singerstraße 20",
+  "cuisine": "Egyptian",
+  "status": "B",
+  "lat": 48.2068923,
+  "lon": 16.37434,
+  "found": "Hamama, 20, Singerstraße, Stubenviertel, Katastralgemeinde Innere Stad"
+ },
+ {
+  "pc": "1010",
+  "name": "Lord of S",
+  "addr": "Liebenberggasse 7",
+  "cuisine": "Middle Eastern",
+  "status": "B",
+  "lat": 48.2058797,
+  "lon": 16.3783111,
+  "found": "Lord of S, 7, Liebenberggasse, Stubenviertel, Katastralgemeinde Innere"
+ },
+ {
+  "pc": "1010",
+  "name": "Koh-i-Noor",
+  "addr": "Marc-Aurel-Straße 8",
+  "cuisine": "Indian",
+  "status": "A",
+  "lat": 48.2121718,
+  "lon": 16.3734541,
+  "found": "Koh-i-noor, 8, Marc-Aurel-Straße, Textilviertel, Katastralgemeinde Inn"
+ },
+ {
+  "pc": "1020",
+  "name": "Leopoldstädter Deewan",
+  "addr": "Hillerstraße 4",
+  "cuisine": "Pakistani",
+  "status": "A",
+  "lat": 48.2197557,
+  "lon": 16.4057144,
+  "found": "4, Hillerstraße, Stuwerviertel, Leopoldstadt, Katastralgemeinde Leopol"
+ },
+ {
+  "pc": "1020",
+  "name": "Le Cedre",
+  "addr": "Ausstellungsstraße 51",
+  "cuisine": "Lebanese",
+  "status": "B",
+  "lat": 48.2183102,
+  "lon": 16.405637,
+  "found": "51, Ausstellungsstraße, Stuwerviertel, Leopoldstadt, Katastralgemeinde"
+ },
+ {
+  "pc": "1030",
+  "name": "Diddi Burger",
+  "addr": "Haidingergasse 25",
+  "cuisine": "Burgers",
+  "status": "A",
+  "lat": 48.199588,
+  "lon": 16.4004016,
+  "found": "25, Haidingergasse, Erdberg, Katastralgemeinde Landstraße, Landstraße,"
+ },
+ {
+  "pc": "1050",
+  "name": "Apadana",
+  "addr": "Hamburger Straße 1",
+  "cuisine": "Iranian",
+  "status": "B",
+  "lat": 48.1959284,
+  "lon": 16.3573861,
+  "found": "1, Hamburgerstraße, Margareten, Katastralgemeinde Margarethen, Margare"
+ },
+ {
+  "pc": "1050",
+  "name": "EL’GEMINI",
+  "addr": "Spengergasse 27",
+  "cuisine": "Lebanese",
+  "status": "A",
+  "lat": 48.1854815,
+  "lon": 16.3565543,
+  "found": "STUWO Spengergasse, 27, Spengergasse, Matzleinsdorf, Margareten, Katas"
+ },
+ {
+  "pc": "1050",
+  "name": "König Kebab",
+  "addr": "Pilgrambrücke",
+  "cuisine": "Turkish",
+  "status": "A",
+  "lat": 48.1929058,
+  "lon": 16.3548548,
+  "found": "Pilgrambrücke, Reinprechtsdorf, Margareten, Katastralgemeinde Margaret"
+ },
+ {
+  "pc": "1060",
+  "name": "Naschmarkt Deli",
+  "addr": "Naschmarkt 421–436",
+  "cuisine": "Mediterranean",
+  "status": "B",
+  "lat": 48.1983041,
+  "lon": 16.3626437,
+  "found": "410-421, Naschmarkt, Laimgrube, Mariahilf, Katastralgemeinde Mariahilf"
+ },
+ {
+  "pc": "1070",
+  "name": "Caspian",
+  "addr": "Zieglergasse 18",
+  "cuisine": "Iranian",
+  "status": "B",
+  "lat": 48.1989059,
+  "lon": 16.3452782,
+  "found": "Anna, 18, Zieglergasse, Schottenfeld, Katastralgemeinde Neubau, Neubau"
+ },
+ {
+  "pc": "1070",
+  "name": "Berliner Döner",
+  "addr": "Zieglergasse 33",
+  "cuisine": "Turkish",
+  "status": "B",
+  "lat": 48.20111,
+  "lon": 16.3448447,
+  "found": "33, Zieglergasse, Schottenfeld, Katastralgemeinde Neubau, Neubau, Wien"
+ },
+ {
+  "pc": "1080",
+  "name": "Asala Halal Food",
+  "addr": "Alser Straße 21",
+  "cuisine": "Egyptian",
+  "status": "A",
+  "lat": 48.2148005,
+  "lon": 16.3514032,
+  "found": "Asala Halal, 21, Alser Straße, Buchfeld, Josefstadt, Katastralgemeinde"
+ },
+ {
+  "pc": "1080",
+  "name": "Pars",
+  "addr": "Lerchenfelder Straße 148",
+  "cuisine": "Iranian",
+  "status": "B",
+  "lat": 48.2082765,
+  "lon": 16.3407558,
+  "found": "Apartment Galleria, 148, Lerchenfelder Straße, Strozzigrund, Altlerche"
+ },
+ {
+  "pc": "1090",
+  "name": "Hatam",
+  "addr": "Währinger Straße 64",
+  "cuisine": "Iranian",
+  "status": "B",
+  "lat": 48.2230726,
+  "lon": 16.3521941,
+  "found": "64, Währinger Straße, Michelbeuern, Katastralgemeinde Alsergrund, Alse"
+ },
+ {
+  "pc": "1090",
+  "name": "Wiener Deewan",
+  "addr": "Liechtensteinstraße 10",
+  "cuisine": "Pakistani",
+  "status": "B",
+  "lat": 48.2170517,
+  "lon": 16.3627577,
+  "found": "10, Liechtensteinstraße, Roßau, Katastralgemeinde Alsergrund, Alsergru"
+ },
+ {
+  "pc": "1090",
+  "name": "Quicky’s Burgers",
+  "addr": "Spitalgasse 25",
+  "cuisine": "Burgers",
+  "status": "B",
+  "lat": 48.2206639,
+  "lon": 16.3523681,
+  "found": "25, Spitalgasse, Michelbeuern, Katastralgemeinde Alsergrund, Alsergrun"
+ },
+ {
+  "pc": "1100",
+  "name": "Burger Station",
+  "addr": "Ettenreichgasse 38",
+  "cuisine": "Burgers",
+  "status": "A",
+  "lat": 48.1697575,
+  "lon": 16.3750133,
+  "found": "38, Ettenreichgasse, Katastralgemeinde Inzersdorf Stadt, Favoriten, Wi"
+ },
+ {
+  "pc": "1100",
+  "name": "Schnitzelstube",
+  "addr": "Quellenstraße 115",
+  "cuisine": "Schnitzel",
+  "status": "A",
+  "lat": 48.1751453,
+  "lon": 16.3773081,
+  "found": "115, Quellenstraße, Sonnwendviertel, Katastralgemeinde Favoriten, Favo"
+ },
+ {
+  "pc": "1100",
+  "name": "Damak",
+  "addr": "Leibnizgasse 15",
+  "cuisine": "Turkish",
+  "status": "A",
+  "lat": 48.1749061,
+  "lon": 16.3765147,
+  "found": "15, Leibnizgasse, Katastralgemeinde Favoriten, Favoriten, Wien, 1100, "
+ },
+ {
+  "pc": "1100",
+  "name": "Balkan-Burek",
+  "addr": "Buchengasse 74",
+  "cuisine": "Bosnian",
+  "status": "A",
+  "lat": 48.1748908,
+  "lon": 16.3760173,
+  "found": "74, Buchengasse, Katastralgemeinde Favoriten, Favoriten, Wien, 1100, Ö"
+ },
+ {
+  "pc": "1100",
+  "name": "Etiler Smash Burger",
+  "addr": "Quellenstraße 181",
+  "cuisine": "Burgers",
+  "status": "A",
+  "lat": 48.1761489,
+  "lon": 16.3640816,
+  "found": "181, Quellenstraße, Katastralgemeinde Favoriten, Favoriten, Wien, 1100"
+ },
+ {
+  "pc": "1100",
+  "name": "Loco Chicken",
+  "addr": "Favoritenstraße 95",
+  "cuisine": "Chicken",
+  "status": "A",
+  "lat": 48.1777928,
+  "lon": 16.3769391,
+  "found": "95, Favoritenstraße, Katastralgemeinde Favoriten, Favoriten, Wien, 110"
+ },
+ {
+  "pc": "1110",
+  "name": "Cardano Kebapizza",
+  "addr": "Etrichstraße 40",
+  "cuisine": "Pizza & kebab",
+  "status": "A",
+  "lat": 48.1526686,
+  "lon": 16.4643992,
+  "found": "40/2, Etrichstraße, Katastralgemeinde Kaiserebersdorf, Simmering, Wien"
+ },
+ {
+  "pc": "1120",
+  "name": "Burgallio",
+  "addr": "Meidlinger Hauptstraße 30",
+  "cuisine": "Burgers",
+  "status": "A",
+  "lat": 48.1803804,
+  "lon": 16.3295878,
+  "found": "30, Meidlinger Hauptstraße, Katastralgemeinde Meidling, Meidling, Wien"
+ },
+ {
+  "pc": "1120",
+  "name": "Antep Evi Grillhaus",
+  "addr": "Khleslplatz 5",
+  "cuisine": "Turkish",
+  "status": "A",
+  "lat": 48.1624068,
+  "lon": 16.3221796,
+  "found": "Antep Evi Grill Haus, 5, Khleslplatz, Kabelwerk, Katastralgemeinde Alt"
+ },
+ {
+  "pc": "1140",
+  "name": "Kent Penzing",
+  "addr": "Hütteldorfer Straße 117",
+  "cuisine": "Turkish",
+  "status": "A",
+  "lat": 48.1989223,
+  "lon": 16.3122784,
+  "found": "Kent Restaurant Penzing, 117, Hütteldorfer Straße, Katastralgemeinde B"
+ },
+ {
+  "pc": "1140",
+  "name": "City Pizza & Burger",
+  "addr": "Märzstraße 132",
+  "cuisine": "Pizza & burgers",
+  "status": "A",
+  "lat": 48.1967568,
+  "lon": 16.3116486,
+  "found": "132, Märzstraße, Neu-Penzing, Katastralgemeinde Penzing, Penzing, Wien"
+ },
+ {
+  "pc": "1150",
+  "name": "Kent",
+  "addr": "Märzstraße 39",
+  "cuisine": "Turkish",
+  "status": "A",
+  "lat": 48.1961245,
+  "lon": 16.3181451,
+  "found": "MTEL, 39, Märzstraße, Neu-Penzing, Katastralgemeinde Rudolfsheim, Rudo"
+ },
+ {
+  "pc": "1150",
+  "name": "Diwan",
+  "addr": "Märzstraße 51",
+  "cuisine": "Turkish",
+  "status": "B",
+  "lat": 48.197834,
+  "lon": 16.3271475,
+  "found": "51, Märzstraße, Neu-Rudolfsheim, Katastralgemeinde Rudolfsheim, Rudolf"
+ },
+ {
+  "pc": "1150",
+  "name": "Hendl",
+  "addr": "Märzstraße 48",
+  "cuisine": "Chicken",
+  "status": "A",
+  "lat": 48.1986079,
+  "lon": 16.3286384,
+  "found": "48, Märzstraße, Neu-Rudolfsheim, Katastralgemeinde Rudolfsheim, Rudolf"
+ },
+ {
+  "pc": "1160",
+  "name": "Kent Ottakring",
+  "addr": "Brunnengasse 67",
+  "cuisine": "Turkish",
+  "status": "A",
+  "lat": 48.2127223,
+  "lon": 16.3362636,
+  "found": "Kent, Yppenmarkt, 67, Brunnengasse, Katastralgemeinde Neulerchenfeld, "
+ },
+ {
+  "pc": "1160",
+  "name": "Lokanta Oase",
+  "addr": "Friedmanngasse 14",
+  "cuisine": "Turkish",
+  "status": "A",
+  "lat": 48.2123177,
+  "lon": 16.3373534,
+  "found": "Friedmanngasse, Katastralgemeinde Ottakring, Ottakring, Wien, 1160, Ös"
+ },
+ {
+  "pc": "1160",
+  "name": "Chicken Plus",
+  "addr": "Thaliastraße 18",
+  "cuisine": "Chicken",
+  "status": "A",
+  "lat": 48.209137,
+  "lon": 16.3360777,
+  "found": "18, Thaliastraße, Katastralgemeinde Neulerchenfeld, Ottakring, Wien, 1"
+ },
+ {
+  "pc": "1160",
+  "name": "Liman",
+  "addr": "Veronikagasse 19",
+  "cuisine": "Turkish",
+  "status": "B",
+  "lat": 48.2141547,
+  "lon": 16.3383825,
+  "found": "Liman, 19, Veronikagasse, Katastralgemeinde Ottakring, Ottakring, Wien"
+ },
+ {
+  "pc": "1170",
+  "name": "La Gusta Halal",
+  "addr": "Hernalser Hauptstraße 131",
+  "cuisine": "Pizza & kebab",
+  "status": "A",
+  "lat": 48.2211689,
+  "lon": 16.3217221,
+  "found": "131, Hernalser Hauptstraße, Katastralgemeinde Hernals, Hernals, Wien, "
+ },
+ {
+  "pc": "1180",
+  "name": "Hoskar",
+  "addr": "Kreuzgasse 13",
+  "cuisine": "Syrian",
+  "status": "B",
+  "lat": 48.2222568,
+  "lon": 16.3413638,
+  "found": "13, Kreuzgasse, Katastralgemeinde Währing, Währing, Wien, 1180, Österr"
+ },
+ {
+  "pc": "1190",
+  "name": "Termeh",
+  "addr": "Grinzinger Straße 139",
+  "cuisine": "Iranian",
+  "status": "A",
+  "lat": 48.2547483,
+  "lon": 16.3647982,
+  "found": "139, Grinzinger Straße, Katastralgemeinde Heiligenstadt, Döbling, Wien"
+ },
+ {
+  "pc": "1190",
+  "name": "Jasmin al Sham",
+  "addr": "Heiligenstädter Straße 9",
+  "cuisine": "Syrian",
+  "status": "B",
+  "lat": 48.232647,
+  "lon": 16.3554266,
+  "found": "Jasmin Al Sham, 9, Heiligenstädter Straße, Thurygrund II, Katastralgem"
+ },
+ {
+  "pc": "1190",
+  "name": "Flamingo Kuchelau",
+  "addr": "Kuchelauer Hafenstraße 56",
+  "cuisine": "International",
+  "status": "B",
+  "lat": 48.2827253,
+  "lon": 16.3498621,
+  "found": "Flamingo, 56, Kuchelauer Hafenstraße, Kuchelau, Katastralgemeinde Kahl"
+ },
+ {
+  "pc": "1200",
+  "name": "Diwan",
+  "addr": "Wallensteinstraße 48",
+  "cuisine": "Turkish",
+  "status": "B",
+  "lat": 48.2304508,
+  "lon": 16.3736287,
+  "found": "48, Wallensteinstraße, Brigittenau, Katastralgemeinde Brigittenau, Bri"
+ },
+ {
+  "pc": "1200",
+  "name": "Kent Brigittenau",
+  "addr": "Jägerstraße 45",
+  "cuisine": "Turkish",
+  "status": "A",
+  "lat": 48.2312963,
+  "lon": 16.3704606,
+  "found": "45, Jägerstraße, Brigittenau, Katastralgemeinde Brigittenau, Brigitten"
+ },
+ {
+  "pc": "1210",
+  "name": "Keyf",
+  "addr": "Prager Straße 38",
+  "cuisine": "Turkish",
+  "status": "A",
+  "lat": 48.2657458,
+  "lon": 16.3938609,
+  "found": "38, Prager Straße, Neujedlersdorf, Katastralgemeinde Großjedlersdorf I"
+ },
+ {
+  "pc": "1220",
+  "name": "Morvarid Food House",
+  "addr": "Genochplatz 2",
+  "cuisine": "Kebab & pizza",
+  "status": "A",
+  "lat": 48.228438,
+  "lon": 16.4560994,
+  "found": "2, Genochplatz, Katastralgemeinde Hirschstetten, Donaustadt, Wien, 122"
+ },
+ {
+  "pc": "1220",
+  "name": "Di Mare",
+  "addr": "Berresgasse 11",
+  "cuisine": "Pizza & kebab",
+  "status": "A",
+  "lat": 48.2427223,
+  "lon": 16.4860168,
+  "found": "11, Berresgasse, Katastralgemeinde Breitenlee, Donaustadt, Wien, 1220,"
+ },
+ {
+  "pc": "2331",
+  "name": "Deli King",
+  "addr": "Schönbrunner Allee 89, Vösendorf",
+  "cuisine": "Fast food",
+  "status": "B",
+  "lat": 48.121865,
+  "lon": 16.3302795,
+  "found": "89-91, Schönbrunner Allee, Katastralgemeinde Vösendorf, Vösendorf, Bez"
+ },
+ {
+  "pc": "2320",
+  "name": "Rialto Pizzeria Jackson",
+  "addr": "Schwechat",
+  "cuisine": "Pizza",
+  "status": "A",
+  "lat": 48.1235394,
+  "lon": 16.4883467,
+  "found": "Katastralgemeinde Schwechat, Rannersdorf, Schwechat, Bezirk Bruck an d"
+ }
+]

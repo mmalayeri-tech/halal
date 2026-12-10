@@ -135,6 +135,7 @@
       <h3>${esc(p.name)}</h3>
       ${p.nick ? `<p class="pnick">„${esc(p.nick)}“</p>` : ""}
       <p class="tierline">${badge(p.tier, "tierimg")}<span><b>${t.name}</b><br>${t.desc}</span></p>
+      ${Reviews.popupBlock(p)}
       ${p.cuisine ? `<p>${p.tier === 4 ? "🏪" : "🍽️"} ${esc(de(p.cuisine))}</p>` : ""}
       ${p.addr ? `<p>📫 ${esc(p.addr)}</p>` : ""}
       ${p.hours ? `<p>🕒 ${esc(p.hours)}</p>` : ""}
@@ -203,8 +204,9 @@
     shown.slice(0, limit).forEach((p) => {
       const li = document.createElement("li");
       li.className = `card t${p.tier}`;
-      li.innerHTML = `${badge(p.tier, "thumb")}<div class="body"><div class="row"><h3>${esc(p.name)}${p.src === "Recherche" ? '<span class="badge ver">recherchiert</span>' : ""}</h3>
+      li.innerHTML = `${badge(p.tier, "thumb")}<div class="body"><div class="row"><h3>${esc(p.name)}${p.src === "Recherche" ? '<span class="badge ver">recherchiert</span>' : ""}${p.proof ? `<span class="badge proof" title="${p.proof === "A" ? "Lokal wirbt selbst mit halal" : "In Halal-Verzeichnis gelistet"}">Nachweis ${p.proof}</span>` : ""}</h3>
         ${me ? `<span class="dist">${fmt(p._d)}</span>` : ""}</div>
+        ${Reviews.cardBadge(p)}
         ${p.nick ? `<div class="nick">„${esc(p.nick)}“</div>` : ""}
         <div class="meta">${TIERS[p.tier].name}${p.cuisine ? " · " + esc(de(p.cuisine)) : ""}${me ? " · " + walk(p._d) : ""}</div>
         ${p.addr ? `<div class="meta">${esc(p.addr)}</div>` : ""}</div>`;
@@ -345,6 +347,7 @@
   };
 
   render();
+  Reviews.init(() => render(true));
   window.addEventListener("resize", () => { map.resize(); radar.resize(); });
   window.__map = map; // zum Debuggen
 

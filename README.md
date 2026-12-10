@@ -21,7 +21,25 @@ Jedes Lokal bekommt außerdem einen kreativen Spitznamen (z. B. *„Schnitzel-Sc
 - 🧭 Route per Google Maps
 - 🔄 Live-Daten direkt aus OpenStreetMap nachladen
 - 📲 Als App auf den Homescreen legen (PWA), funktioniert auch offline
-- Über 770 Orte in ganz Wien inkl. Floridsdorf, mit Marker-Clustering
+- Über 800 Orte in ganz Wien inkl. Floridsdorf, mit Marker-Clustering
+- 🎮 3D-Spielkarte mit Tag/Nacht, Radar-Minikarte, lila Wegpunkt-Route und Tastatursteuerung (WASD, Q/E, R/F)
+- ⭐ Bewertungen & Legit-Check der Community mit XP, Levels, Abzeichen und Bestenliste
+
+## Login & Bewertungen einrichten (kostenlos, Supabase)
+
+Ohne Einrichtung läuft die App im **Demo-Modus**: Bewertungen bleiben nur auf dem eigenen Gerät.
+Für gemeinsame Bewertungen:
+
+1. Auf [supabase.com](https://supabase.com) kostenlos ein Projekt anlegen.
+2. Im Projekt: **SQL Editor** → Inhalt von `supabase/schema.sql` einfügen → **Run**.
+3. **Authentication → URL Configuration**: als Site URL `https://mmalayeri-tech.github.io/halal/` eintragen.
+4. **Project Settings → API**: „Project URL“ und „anon public key“ in `config.js` eintragen.
+
+Der anon-Key ist für den Browser gedacht. Geschützt wird alles durch die Row-Level-Security-Regeln:
+Jeder darf lesen, aber nur die eigenen Bewertungen schreiben. Pro Person und Ort gibt es eine Bewertung.
+
+**Glaubwürdigkeit:** Jede Stimme (✅ legit / ⚠️ Zweifel / ❌ nicht halal) zählt, erfahrene Spieler stärker
+(+50 % pro Level). Ab 3 Stimmen mit ≥ 75 % „legit“ → ✅ Community-bestätigt, ab 10 mit ≥ 85 % → 🏆 Gold-Vertrauen.
 
 ## Starten
 
@@ -31,7 +49,7 @@ Statische Website ohne Build-Schritt:
 python3 -m http.server 8000
 ```
 
-Dann <http://localhost:8000> öffnen. Für den Standort brauchst du `localhost` oder HTTPS (z. B. GitHub Pages).
+Dann <http://localhost:8000> öffnen. Live: **<https://mmalayeri-tech.github.io/halal/>** Für den Standort brauchst du `localhost` oder HTTPS (z. B. GitHub Pages).
 
 **GitHub Pages:** Repository → *Settings → Pages* → Branch `main`, Ordner `/ (root)`.
 
@@ -42,6 +60,9 @@ Dann <http://localhost:8000> öffnen. Für den Standort brauchst du `localhost` 
 - Einordnung der OSM-Daten: `diet:halal=only` ohne Alkohol → 🥇, `diet:halal=yes/only` → 🌙,
   Fisch-/Veggie-Küche ohne Halal-Angabe → 🐟.
 - Einträge mit dem Abzeichen „recherchiert“ wurden gegen mehrere Quellen geprüft.
+- `scripts/nutzerliste.json`: zusätzliche Liste mit Halal-Nachweis **A** (Lokal wirbt selbst mit halal) bzw.
+  **B** (in Halal-Verzeichnis gelistet). Diese Orte landen im 🌙 Halal-Hafen – im 🥇 Reinen Gold nur, wenn eine
+  Quelle ausdrücklich „kein Alkohol“ belegt.
 
 > ⚠️ **Hinweis:** In Österreich gibt es keine einheitliche Pflicht-Zertifizierung für Halal. Angaben können
 > veraltet sein. Wenn es dir wichtig ist, frag bitte vor Ort nach. Korrekturen sind sehr willkommen (Issue oder PR).

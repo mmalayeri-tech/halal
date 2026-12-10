@@ -97,6 +97,39 @@ for e in osm:
     if any(q["name"].lower() == name.lower() and dist(q, p) < 150 for q in places): continue
     places.append(p)
 
+# ---- Nutzerliste (Halal-Nachweis A/B) einarbeiten ----
+CUI_DE = {"Turkish": "türkisch", "Lebanese": "libanesisch", "Egyptian": "ägyptisch", "Middle Eastern": "orientalisch",
+  "Indian": "indisch", "Pakistani": "pakistanisch", "Burgers": "Burger", "Iranian": "persisch", "Mediterranean": "mediterran",
+  "Schnitzel": "Schnitzel", "Bosnian": "bosnisch", "Chicken": "Hähnchen", "Pizza & kebab": "Pizza & Kebap",
+  "Pizza & burgers": "Pizza & Burger", "Syrian": "syrisch", "International": "international", "Kebab & pizza": "Kebap & Pizza",
+  "Fast food": "Fast Food", "Pizza": "Pizza"}
+PROOF = {"A": "Halal-Nachweis A: Lokal wirbt selbst mit halal.", "B": "Halal-Nachweis B: in einem Halal-Verzeichnis gelistet."}
+NOTES = {"Diwan|1200": "Gleiche Adresse wie „Das Göxl“ – möglicherweise Nachfolger, bitte vor Ort prüfen.",
+         "Rialto Pizzeria Jackson|2320": "Standort nur ungefähr (Schwechat)."}
+def toks(n): return {t for t in n.lower().replace("’", "").replace("-", " ").split() if len(t) > 2}
+for u in json.load(open(os.path.join(here, "nutzerliste.json"))):
+    if u["lat"] is None: continue
+    q = dict(lat=u["lat"], lon=u["lon"])
+    match = None
+    for p in places:
+        d = dist(p, q)
+        if d < 150 and toks(p["name"]) & toks(u["name"]):
+            if p["tier"] != 4: match = p; break
+    note = " ".join(x for x in [PROOF[u["status"]], NOTES.get(f'{u["name"]}|{u["pc"]}', "")] if x)
+    addr = u["addr"] + ("" if "," in u["addr"] else f', {u["pc"]} {"Wien" if u["pc"].startswith("1") else ""}'.rstrip())
+    if match:
+        match["tier"] = 1 if match["tier"] == 1 else 2   # Reines Gold nur bei belegtem Alkoholverzicht
+        match["note"] = (match.get("note", "") + " " + note).strip()
+        match["proof"] = u["status"]
+        if not match.get("addr") or match["src"] == "OpenStreetMap": match["addr"] = addr
+        if match["src"] == "OpenStreetMap": match["src"] = "Nutzerliste + OpenStreetMap"
+        if not match.get("cuisine"): match["cuisine"] = CUI_DE.get(u["cuisine"], u["cuisine"])
+    else:
+        places.append(dict(name=u["name"], tier=2, lat=u["lat"], lon=u["lon"], addr=addr,
+            cuisine=CUI_DE.get(u["cuisine"], u["cuisine"]), note=note, src="Nutzerliste", proof=u["status"],
+            nick=CUR_NICK.get(u["name"]) or nick(u["name"], {"Turkish": "turkish", "Burgers": "burger", "Chicken": "chicken",
+              "Iranian": "persian", "Indian": "indian", "Pizza": "pizza"}.get(u["cuisine"], "")), web="", hours=""))
+
 with open(os.path.join(here, "..", "data.js"), "w") as f:
     f.write("// Automatisch erzeugt von scripts/build_data.py – nicht von Hand bearbeiten.\n")
     f.write("window.PLACES = " + json.dumps(places, ensure_ascii=False, indent=1) + ";\n")

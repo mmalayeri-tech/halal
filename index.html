@@ -25,7 +25,10 @@
         <p class="sub">Wien · Dein Halal-Kompass</p>
       </div>
     </div>
-    <button id="locate" class="btn primary">📍 In meiner Nähe</button>
+    <div class="topbtns">
+      <button id="account" class="btn acc">👤 Anmelden</button>
+      <button id="locate" class="btn primary">📍 In meiner Nähe</button>
+    </div>
   </header>
 
   <nav class="filters" aria-label="Kategorien">
@@ -76,7 +79,12 @@
     </aside>
   </main>
 
+  <dialog id="modal" class="modal"><button class="modal-x" aria-label="Schließen">✕</button><div class="modal-body"></div></dialog>
+
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js" crossorigin=""></script>
+  <script src="config.js"></script>
+  <script src="reviews.js"></script>
   <script src="mapstyle.js"></script>
   <script src="data.js"></script>
   <script src="app.js"></script>
