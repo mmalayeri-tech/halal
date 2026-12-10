@@ -1,6 +1,6 @@
 // Service Worker: App-Dateien offline verfügbar, Daten immer frisch versuchen.
-const CACHE = "halal-wien-v2";
-const CORE = ["./", "index.html", "style.css", "app.js", "data.js", "manifest.webmanifest",
+const CACHE = "halal-wien-v3";
+const CORE = ["./", "index.html", "style.css", "app.js", "mapstyle.js", "data.js", "manifest.webmanifest",
   "assets/reines-gold.png", "assets/halal-hafen.png", "assets/gruene-oase.png", "assets/icon-192.png", "assets/icon-512.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
