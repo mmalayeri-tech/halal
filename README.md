@@ -3,7 +3,7 @@
 Dein Halal-Kompass für Wien: Die App zeigt dir auf einer Karte die **nächsten Halal-Restaurants**,
 sortiert nach Entfernung, mit Gehzeit und Route.
 
-## Die drei Kategorien
+## Die vier Kategorien
 
 | | Name | Bedeutung |
 |---|---|---|
