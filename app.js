@@ -1,8 +1,8 @@
 (() => {
   const TIERS = {
-    1: { name: "Reines Gold", desc: "100 % halal · kein Alkohol", icon: "🥇" },
-    2: { name: "Halal-Hafen", desc: "Fleisch halal · Alkohol möglich", icon: "🌙" },
-    3: { name: "Grüne Oase", desc: "nicht halal · viel Veggie & Fisch", icon: "🐟" },
+    1: { name: "Reines Gold", desc: "100 % halal · kein Alkohol", icon: "🥇", img: "assets/reines-gold.png" },
+    2: { name: "Halal-Hafen", desc: "Fleisch halal · Alkohol möglich", icon: "🌙", img: "assets/halal-hafen.png" },
+    3: { name: "Grüne Oase", desc: "nicht halal · viel Veggie & Fisch", icon: "🐟", img: "assets/gruene-oase.png" },
   };
   const VIENNA = [48.2082, 16.3738];
   const DE = { turkish: "türkisch", kebab: "Kebap", pizza: "Pizza", italian_pizza: "Pizza", arab: "arabisch", persian: "persisch",
@@ -39,7 +39,7 @@
   const walk = (d) => `${Math.max(1, Math.round((d / 4.8) * 60))} Min. zu Fuß`;
 
   function icon(tier) {
-    return L.divIcon({ className: "", html: `<div class="pin t${tier}"><span>${TIERS[tier].icon}</span></div>`, iconSize: [26, 26], iconAnchor: [13, 26], popupAnchor: [0, -24] });
+    return L.divIcon({ className: "", html: `<div class="pin t${tier}"><img src="${TIERS[tier].img}" alt=""></div>`, iconSize: [38, 38], iconAnchor: [19, 38], popupAnchor: [0, -34] });
   }
 
   function popup(p) {
@@ -48,7 +48,7 @@
     return `<div class="popup">
       <h3>${esc(p.name)}</h3>
       ${p.nick ? `<p><em>„${esc(p.nick)}“</em></p>` : ""}
-      <p><b>${t.icon} ${t.name}</b> – ${t.desc}</p>
+      <p class="tierline"><img src="${t.img}" alt=""><span><b>${t.name}</b><br>${t.desc}</span></p>
       ${p.cuisine ? `<p>🍽️ ${esc(de(p.cuisine))}</p>` : ""}
       ${p.addr ? `<p>📫 ${esc(p.addr)}</p>` : ""}
       ${p.hours ? `<p>🕒 ${esc(p.hours)}</p>` : ""}
@@ -78,11 +78,11 @@
       markers.push(m);
       const li = document.createElement("li");
       li.className = `card t${p.tier}`;
-      li.innerHTML = `<div class="row"><h3>${esc(p.name)}${p.src === "Recherche" ? '<span class="badge ver">recherchiert</span>' : ""}</h3>
+      li.innerHTML = `<img class="thumb" src="${TIERS[p.tier].img}" alt="${TIERS[p.tier].name}"><div class="body"><div class="row"><h3>${esc(p.name)}${p.src === "Recherche" ? '<span class="badge ver">recherchiert</span>' : ""}</h3>
         ${me ? `<span class="dist">${fmt(p._d)}</span>` : ""}</div>
         ${p.nick ? `<div class="nick">„${esc(p.nick)}“</div>` : ""}
-        <div class="meta">${TIERS[p.tier].icon} ${TIERS[p.tier].name}${p.cuisine ? " · " + esc(de(p.cuisine)) : ""}${me ? " · " + walk(p._d) : ""}</div>
-        ${p.addr ? `<div class="meta">${esc(p.addr)}</div>` : ""}`;
+        <div class="meta">${TIERS[p.tier].name}${p.cuisine ? " · " + esc(de(p.cuisine)) : ""}${me ? " · " + walk(p._d) : ""}</div>
+        ${p.addr ? `<div class="meta">${esc(p.addr)}</div>` : ""}</div>`;
       li.onclick = () => { map.setView([p.lat, p.lon], 17); m.openPopup(); };
       list.appendChild(li);
     });
@@ -91,7 +91,7 @@
     shown.forEach((p) => c[p.tier]++);
     $("#status").textContent = me
       ? `${shown.length} Lokale, nach Entfernung sortiert. Am nächsten: ${shown[0] ? `${shown[0].name} (${fmt(shown[0]._d)})` : "–"}`
-      : `${shown.length} Lokale · 🥇 ${c[1]} · 🌙 ${c[2]} · 🐟 ${c[3]}. Tippe auf „In meiner Nähe“ für die Entfernung.`;
+      : `${shown.length} Lokale · Reines Gold ${c[1]} · Halal-Hafen ${c[2]} · Grüne Oase ${c[3]}. Tippe auf „In meiner Nähe“ für die Entfernung.`;
   }
 
   // Standort
@@ -173,4 +173,8 @@
   };
 
   render();
+  // Karte nach dem Layout korrekt vermessen (wichtig am Handy)
+  const fix = () => map.invalidateSize();
+  window.addEventListener("resize", fix);
+  setTimeout(() => { fix(); map.setView(VIENNA, 13); }, 100);
 })();

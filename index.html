@@ -6,13 +6,14 @@
   <title>Halal in a Map · Wien</title>
   <meta name="description" content="Finde die nächsten Halal-Restaurants in Wien – 100 % halal, Halal-Fleisch oder vegetarisch & Fisch.">
   <meta name="theme-color" content="#0f5132">
+  <link rel="icon" href="assets/reines-gold.png">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="top">
     <div class="brand">
-      <span class="logo">☪︎</span>
+      <img class="logo" src="assets/reines-gold.png" alt="">
       <div>
         <h1>Halal in a Map</h1>
         <p class="sub">Wien · Dein Halal-Kompass</p>
@@ -22,9 +23,9 @@
   </header>
 
   <nav class="filters" aria-label="Kategorien">
-    <button class="chip t1 active" data-tier="1">🥇 Reines Gold <small>100 % halal · kein Alkohol</small></button>
-    <button class="chip t2 active" data-tier="2">🌙 Halal-Hafen <small>Fleisch halal · evtl. Alkohol</small></button>
-    <button class="chip t3 active" data-tier="3">🐟 Grüne Oase <small>nicht halal · Veggie &amp; Fisch</small></button>
+    <button class="chip t1 active" data-tier="1"><img src="assets/reines-gold.png" alt=""><span>Reines Gold <small>100 % halal · kein Alkohol</small></span></button>
+    <button class="chip t2 active" data-tier="2"><img src="assets/halal-hafen.png" alt=""><span>Halal-Hafen <small>Fleisch halal · evtl. Alkohol</small></span></button>
+    <button class="chip t3 active" data-tier="3"><img src="assets/gruene-oase.png" alt=""><span>Grüne Oase <small>nicht halal · Veggie &amp; Fisch</small></span></button>
   </nav>
 
   <main class="layout">
