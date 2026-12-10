@@ -3,6 +3,7 @@
     1: { key: "reines-gold", name: "Reines Gold", desc: "100 % halal · kein Alkohol", alc: "Kein Alkohol: keine alkoholischen Getränke im Lokal und nicht in den Speisen.", color: "#D9A21C", a: "#FBE08A", edge: "#9C6B05", fg: "#5B3A00" },
     2: { key: "halal-hafen", name: "Halal-Hafen", desc: "Fleisch halal · Bier/Wein möglich", alc: "Das Fleisch ist halal, aber das Lokal kann alkoholische Getränke verkaufen. Bei Soßen & Desserts nachfragen, ob mit Alkohol gekocht wird.", color: "#0B8A57", a: "#34D399", edge: "#06623D", fg: "#FFFFFF" },
     3: { key: "gruene-oase", name: "Grüne Oase", desc: "nicht halal · viel Veggie, Fisch & Asiatisch", alc: "Nicht halal. Alkoholische Getränke und Alkohol in Speisen sind möglich – Hinweis unten beachten.", color: "#0E9AA7", a: "#4FE0DA", edge: "#076B74", fg: "#FFFFFF" },
+    5: { key: "vegan", img: "vegan.png", name: "Pflanzen-Paradies", desc: "100 % vegan · nicht halal-zertifiziert", alc: "Komplett pflanzlich – kein Fleisch, keine Tierprodukte. Nicht halal-zertifiziert: alkoholische Getränke (Wein, Bier) sind möglich, bei Soßen & Desserts nachfragen.", color: "#E8891A", a: "#FFC94D", edge: "#A85A08", fg: "#FFFFFF" },
     4: { key: "supermarkt", name: "Halal-Basar", desc: "Halal-Supermärkte & Fleischhauer", alc: "Geschäft: Ob Alkohol im Sortiment ist, hängt vom Laden ab.", color: "#7442C8", a: "#B78BFA", edge: "#4F2A92", fg: "#FFFFFF" },
   };
   const ICON = "assets/icons/";
@@ -56,7 +57,7 @@
     nepalese: "nepalesisch", dim_sum: "Dim Sum", bubble_tea: "Bubble Tea", hot_pot: "Hot Pot", pakistani: "pakistanisch",
     supermarket: "Supermarkt", convenience: "Nahversorger", butcher: "Fleischhauer", greengrocer: "Obst & Gemüse" };
   const de = (c) => (c || "").split(/,\s*/).filter(Boolean).map((x) => DE[x] || x.replace(/_/g, " ")).join(", ");
-  const active = new Set([1, 2, 3, 4]);
+  const active = new Set([1, 2, 3, 4, 5]);
   let places = window.PLACES.slice();
   let shown = [];
   let me = null;
@@ -68,7 +69,7 @@
 
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const badge = (tier, cls) => `<img class="${cls}" src="${ICON}category/${TIERS[tier].key}.svg" alt="${TIERS[tier].name}">`;
+  const badge = (tier, cls) => `<img class="${cls}" src="${ICON}category/${TIERS[tier].img || TIERS[tier].key + ".svg"}" alt="${TIERS[tier].name}">`;
   function km(a, b) {
     const R = 6371, r = Math.PI / 180;
     const dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r;
@@ -116,8 +117,14 @@
     const grad = g.createLinearGradient(0, 7, 0, 61); grad.addColorStop(0, t.a); grad.addColorStop(1, t.color);
     g.beginPath(); g.arc(36, 34, 27, 0, Math.PI * 2); g.fillStyle = grad; g.fill();
     g.lineWidth = 1; g.strokeStyle = "#f9e4b7"; g.stroke();
-    const im = await glyphImg(cuisine, tier === 1 ? t.fg : "#fff3d4"), sz = 32;
-    g.drawImage(im, 36 - sz / 2, 34 - sz / 2, sz, sz);
+    if (tier === 5) { // Pflanzen-Paradies: eigenes Logo auf cremefarbenem Grund
+      g.beginPath(); g.arc(36, 34, 23, 0, Math.PI * 2); g.fillStyle = "#fff8e6"; g.fill();
+      const im = await loadImg(ICON + "category/vegan.png"), sz = 42;
+      g.drawImage(im, 36 - sz / 2, 34 - sz / 2, sz, sz);
+    } else {
+      const im = await glyphImg(cuisine, tier === 1 ? t.fg : "#fff3d4"), sz = 32;
+      g.drawImage(im, 36 - sz / 2, 34 - sz / 2, sz, sz);
+    }
     if (tier === 1) { // Reines Gold: kleines Schild mit Halbmond (Kategorie, kein Zertifikat)
       g.save(); g.translate(48, -1); g.scale(1.05, 1.05);
       g.lineWidth = 3.4; g.strokeStyle = "#172e38"; g.stroke(SHIELD);
@@ -145,12 +152,12 @@
 
   const geo = () => ({
     type: "FeatureCollection",
-    features: shown.map((p, i) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p.lon, p.lat] }, properties: { i, tier: p.tier, m: `m-${p.tier}-${cuisineOf(p)}` } })),
+    features: shown.map((p, i) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p.lon, p.lat] }, properties: { i, tier: p.tier, m: p.tier === 5 ? "m-5-vegan" : `m-${p.tier}-${cuisineOf(p)}` } })),
   });
   const routeGeo = () => route || { type: "FeatureCollection", features: [] };
 
   async function setupLayers() {
-    await Promise.all([1, 2, 3, 4].flatMap((t) => (t === 4 ? ["basket"] : CUISINES.filter((k) => k !== "basket")).map(async (k) => {
+    await Promise.all([1, 2, 3, 4, 5].flatMap((t) => (t === 4 ? ["basket"] : t === 5 ? ["vegan"] : CUISINES.filter((k) => k !== "basket")).map(async (k) => {
       const id = `m-${t}-${k}`;
       if (!map.hasImage(id)) { const img = await markerImage(t, k); if (!map.hasImage(id)) map.addImage(id, img, { pixelRatio: 2 }); }
     })));
@@ -192,7 +199,7 @@
     radar.addSource("places", { type: "geojson", data: geo() });
     radar.addLayer({ id: "dots", type: "circle", source: "places",
       paint: { "circle-radius": 3, "circle-stroke-width": 1, "circle-stroke-color": "#fff",
-        "circle-color": ["match", ["get", "tier"], 1, TIERS[1].color, 2, TIERS[2].color, 3, TIERS[3].color, TIERS[4].color] } });
+        "circle-color": ["match", ["get", "tier"], 1, TIERS[1].color, 2, TIERS[2].color, 3, TIERS[3].color, 5, TIERS[5].color, TIERS[4].color] } });
     radar.addSource("route", { type: "geojson", data: routeGeo() });
     radar.addLayer({ id: "route", type: "line", source: "route", paint: { "line-color": "#b026ff", "line-width": 3 } });
   });
@@ -366,11 +373,11 @@
       more.firstChild.onclick = () => { limit += PAGE; render(true); };
       list.appendChild(more);
     }
-    const c = { 1: 0, 2: 0, 3: 0, 4: 0 };
+    const c = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
     shown.forEach((p) => c[p.tier]++);
     $("#status").textContent = me
       ? `${shown.length} Orte, nach Entfernung sortiert. Am nächsten: ${shown[0] ? `${shown[0].name} (${fmt(shown[0]._d)})` : "–"}`
-      : `${shown.length} Orte · Reines Gold ${c[1]} · Halal-Hafen ${c[2]} · Grüne Oase ${c[3]} · Halal-Basar ${c[4]}. Tippe unten rechts auf den Pfeil (GPS) oder die Nadel (Standort wählen).`;
+      : `${shown.length} Orte · Reines Gold ${c[1]} · Halal-Hafen ${c[2]} · Grüne Oase ${c[3]} · Pflanzen-Paradies ${c[5]} · Halal-Basar ${c[4]}. Tippe unten rechts auf den Pfeil (GPS) oder die Nadel (Standort wählen).`;
   }
 
   // ---------- Standort ----------

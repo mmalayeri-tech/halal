@@ -28,7 +28,7 @@ CURATED = [
  dict(name="Swing Kitchen", tier=3, lat=48.2112102, lon=16.3786622, addr="Schwedenplatz 3-4, 1010 Wien", cuisine="Vegane Burger", note="100 % vegan, kein Fleisch."),
  dict(name="Swing Kitchen", tier=3, lat=48.1971811, lon=16.3438398, addr="Schottenfeldgasse 3, 1070 Wien", cuisine="Vegane Burger", note="100 % vegan, kein Fleisch."),
  # Jaffa Street Food (Nutzerwunsch): vegan, Getränkekarte ohne Alkohol
-dict(name="Jaffa Street Food", tier=3, lat=48.2308314, lon=16.3755023, addr="Rauscherstraße 1, 1200 Wien", cuisine="Falafel, Hummus, nahöstlich, vegan", web="https://www.jaffastreetfood.at/en", hours="Mo–So 11:00–22:00", note="Rein veganes Falafel-Lokal (Falafel, Hummus, Fateh). Laut Getränkekarte kein Alkohol. Kein Fleisch – daher keine Halal-Zertifizierung nötig/vorhanden."),
+dict(name="Jaffa Street Food", tier=5, lat=48.2308314, lon=16.3755023, addr="Rauscherstraße 1, 1200 Wien", cuisine="Falafel, Hummus, nahöstlich, vegan", web="https://www.jaffastreetfood.at/en", hours="Mo–So 11:00–22:00", note="Rein veganes Falafel-Lokal (Falafel, Hummus, Fateh). Laut Getränkekarte kein Alkohol. Kein Fleisch – daher keine Halal-Zertifizierung nötig/vorhanden."),
 # Kaiser's – Kaiser'schmarrn (Nutzerwunsch): Kaiserschmarrn ohne Alkohol
  dict(name="Kaiser's – Kaiser'schmarrn", tier=3, lat=48.2113006, lon=16.3778752, addr="Franz-Josefs-Kai 13, 1010 Wien", cuisine="Kaiserschmarrn, österreichisch", web="https://kaisers-original.com/", note="Kaiserschmarrn-Spezialist, laut Lokal ohne Alkohol (auch ohne Rosinen möglich). Vegetarisch, nicht halal-zertifiziert."),
  dict(name="Kaiser's – Kaiser'schmarrn", tier=3, lat=48.1962145, lon=16.3423306, addr="Mariahilfer Straße 119, 1070 Wien", cuisine="Kaiserschmarrn, österreichisch", web="https://kaisers-original.com/", note="Kaiserschmarrn-Spezialist, laut Lokal ohne Alkohol (auch ohne Rosinen möglich). Vegetarisch, nicht halal-zertifiziert."),
@@ -161,6 +161,48 @@ with open(os.path.join(here,"vienna-research.tsv"),encoding="utf-8",newline="") 
             if same and q.get("addr") and research_key(q["addr"])==research_key(p["addr"]): return True
             return dist(p,q)<155 and (same or min(len(m),len(n))>=5 and (m in n or n in m))
         if not any(overlaps(q) for q in places): places.append(p)
+
+# ---- Pflanzen-Paradies (Kategorie 5): 100 % vegane Lokale, Recherche 10.12.2026 ----
+# Bereits vorhandene Pins desselben Lokals werden umgestuft statt doppelt angelegt.
+VEGAN_NICK = {"JOLA":"Wurzel-Gourmet-Salon","Lara":"Brunch-Beet-Bühne","Pepper & Ginny":"Käse-ohne-Kuh-Kammer","Superfood Deli":"Açaí-Allee",
+ "Swing Kitchen":"Burger-Ballsaal ohne Rind","Veggiezz am Opernring":"Oper der Erbsen","Veggiezz am Salzgries":"Salzgries-Sellerie-Saloon",
+ "Bistro Deppat":"Hafer-Hafen-Brunch","Gaia Kitchen":"Seitan-Sultanat","Shiyu":"Tofu-Tempel am Prater","Das süß’kind":"Bio-Bohnen-Bistro",
+ "Sattva Vegan":"Ayurveda-Atelier","We Vegan by Kaoo":"Buffet der Bambussprossen","Café Ausnahmsweise":"Ausnahme-Bäckerei","Maran Vegan Bistro":"Supermarkt-Suppenküche",
+ "Formosa Vegan Restaurant":"Taiwan-Tofu-Taverne","Lin’s Veggie DUMPLIN’":"Teigtaschen-Tempel","Loving Hut Neubau":"Gürtel-Gemüse-Hütte",
+ "Pizzi*s & Cream":"Pizza-Eis-Palast","SOULA":"Seelen-Salat-Salon","SUSURU":"Ramen-Ritual","Vevi":"Pho-Pflanzen-Pagode","Vevi Vegan Rolls & Pots":"Rollen-&-Töpfe-Reich",
+ "Tisch":"Wiener Tisch ohne Tier","Velani Josefstadt":"Seitan-Schnitzel-Stube","Velani Meidling":"Grünes Gulasch-Gasthaus","Bistro Narrisch":"Närrischer Brunch-Bunker",
+ "Bröselei":"Krümel-Kathedrale","UuDam":"Tee-und-Tofu-Tor","Loving Hut Wienerberg":"Wienerberg-Wok-Hütte","Hi Vegan":"Hallo-Hafer-Haus",
+ "Vinavegana":"Reisnudel-Residenz","Bioparadies Naturkost":"Hietzinger Hülsen-Hof","Café Láska":"Liebes-Linsen-Café","TAU":"Donaustädter Tofu-Tau",
+ "Vegan Kiss":"Seestadt-Schmatzer","ELOU Café & Bistro":"Liesinger Löwenzahn-Lounge","Planty Pizza":"Pop-up-Pflanzen-Pizza"}
+for v in json.load(open(os.path.join(here, "vegan.json"), encoding="utf-8")):
+    vk = research_key(v["name"])
+    hit = None
+    for q in places:
+        qk = research_key(q["name"])
+        if dist(v, q) < 120 and (qk == vk or (min(len(qk), len(vk)) >= 4 and (qk in vk or vk in qk))):
+            hit = q; break
+    if hit:
+        hit.update(tier=5, note=v["note"], cuisine=v["cuisine"], source_url=v["source_url"], **({"web": v["web"]} if v["web"] else {}))
+        if not hit.get("nick"): hit["nick"] = VEGAN_NICK.get(v["name"], "")
+    else:
+        p = {k: v[k] for k in ("name", "addr", "lat", "lon", "cuisine", "note", "source_url")}
+        if v["web"]: p["web"] = v["web"]
+        places.append({**p, "tier": 5, "src": "Recherche", "checked": "2026-12-10", "nick": VEGAN_NICK.get(v["name"], "")})
+
+# ---- Persische Restaurants & Tybah (Nutzerwunsch, Recherche 10.12.2026) ----
+# Stufe nur nach belegter Halal-Angabe; ohne Beleg Grüne Oase mit Hinweis.
+for v in json.load(open(os.path.join(here, "persisch.json"), encoding="utf-8")):
+    vk = research_key(v["name"].split("–")[0])
+    hit = next((q for q in places if dist(v, q) < 120 and (research_key(q["name"]) == vk or (min(len(vk), len(research_key(q["name"]))) >= 4 and (vk in research_key(q["name"]) or research_key(q["name"]) in vk)))), None)
+    if hit:
+        hit.update({k: v[k] for k in v if k not in ("name", "lat", "lon", "nick")})
+        hit.setdefault("nick", v["nick"]); hit["nick"] = hit["nick"] or v["nick"]
+    else:
+        places.append({**v, "src": "Recherche", "checked": "2026-12-10"})
+
+# Alte Doppel-Pins am selben Ort (andere Schreibweise) bzw. dort geschlossen (Vegetasia → jetzt We Vegan by Kaoo)
+VEGAN_DUPES = {"SUESS'KIND", "Vevi Vegan Rolls and Pots", "Tau Vegan Restaurant", "Vegetasia"}
+places = [q for q in places if not (q["name"] in VEGAN_DUPES and q["tier"] != 5 and any(v["tier"] == 5 and dist(v, q) < 30 for v in places))]
 
 with open(os.path.join(here, "..", "data.js"), "w") as f:
     f.write("// Automatisch erzeugt von scripts/build_data.py – nicht von Hand bearbeiten.\n")

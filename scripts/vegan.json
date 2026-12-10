@@ -1,0 +1,432 @@
+[
+ {
+  "name": "JOLA",
+  "addr": "Salzgries 15, 1010 Wien",
+  "lat": 48.213235,
+  "lon": 16.3711353,
+  "cuisine": "Vegane Feinküche, Überraschungsmenü",
+  "web": "https://www.jola.wien/",
+  "note": "Veganes Fine Dining mit Überraschungs-Degustationsmenü.",
+  "source_url": "https://topwien.at/essen-trinken/vegane-restaurants-wien/"
+ },
+ {
+  "name": "Lara",
+  "addr": "Passauer Platz 2, 1010 Wien",
+  "lat": 48.2127239,
+  "lon": 16.3702618,
+  "cuisine": "Brunch, saisonale Sharing-Teller",
+  "web": "https://www.lara.wien/",
+  "note": "Brunch und saisonale Sharing-Teller vom JOLA-Team.",
+  "source_url": "https://www.vegan.at/leben/vegan-wien-oesterreich-urlaub-pflanzlich-1523"
+ },
+ {
+  "name": "Pepper & Ginny",
+  "addr": "Ballgasse 5, 1010 Wien",
+  "lat": 48.2062034,
+  "lon": 16.3735609,
+  "cuisine": "Veganes Deli, Grilled Cheese",
+  "web": "https://pepperandginny.at/",
+  "note": "Veganes Deli mit Grilled-Cheese-Sandwiches und pflanzlichem Käse.",
+  "source_url": "https://pepperandginny.at/"
+ },
+ {
+  "name": "Superfood Deli",
+  "addr": "Wipplingerstraße 3, 1010 Wien",
+  "lat": 48.2114404,
+  "lon": 16.3713832,
+  "cuisine": "Bowls, Açaí, Porridge",
+  "web": "https://www.superfooddeli.at/",
+  "note": "Açaí, Porridge und Bowls.",
+  "source_url": "https://healthblokk.com/de/restaurant/superfood-deli-wien"
+ },
+ {
+  "name": "Swing Kitchen",
+  "addr": "Schwedenplatz 3, 1010 Wien",
+  "lat": 48.211091,
+  "lon": 16.3789295,
+  "cuisine": "Vegane Burger, Fast Food",
+  "web": "https://www.swingkitchen.com/",
+  "note": "Vegane Burger, Pommes und Fast Food (Schwedenplatz 3–4).",
+  "source_url": "https://www.vegan.at/leben/vegan-wien-oesterreich-urlaub-pflanzlich-1523"
+ },
+ {
+  "name": "Veggiezz am Opernring",
+  "addr": "Opernring 6, 1010 Wien",
+  "lat": 48.2031308,
+  "lon": 16.367447,
+  "cuisine": "Burger, Bowls, vegan",
+  "web": "https://veggiezz.net/",
+  "note": "Burger, Bowls und pflanzliche Steaks.",
+  "source_url": "https://www.veganblatt.com/a/vegane-restaurants-wien"
+ },
+ {
+  "name": "Veggiezz am Salzgries",
+  "addr": "Salzgries 9, 1010 Wien",
+  "lat": 48.2129422,
+  "lon": 16.3722767,
+  "cuisine": "Internationale vegane Küche",
+  "web": "https://veggiezzsalzgries.at/",
+  "note": "Internationales veganes Comfort Food.",
+  "source_url": "https://www.veganblatt.com/a/vegane-restaurants-wien"
+ },
+ {
+  "name": "Bistro Deppat",
+  "addr": "Leopoldsgasse 26, 1020 Wien",
+  "lat": 48.218393,
+  "lon": 16.3770032,
+  "cuisine": "Veganer Brunch",
+  "web": "https://bistrodeppat.at/",
+  "note": "Veganer Ganztags-Brunch.",
+  "source_url": "https://www.vegan.at/leben/vegan-wien-oesterreich-urlaub-pflanzlich-1523"
+ },
+ {
+  "name": "Gaia Kitchen",
+  "addr": "Praterstraße 68, 1020 Wien",
+  "lat": 48.2167596,
+  "lon": 16.3888645,
+  "cuisine": "Seitan-Döner, Falafel, Hummus",
+  "web": "https://gaia-kitchen-vienna.webnode.at/",
+  "note": "Seitan-Döner, Falafel, Hummus und Moussaka – alles vegan.",
+  "source_url": "https://www.vegan.at/leben/vegan-wien-oesterreich-urlaub-pflanzlich-1523"
+ },
+ {
+  "name": "Shiyu",
+  "addr": "Ausstellungsstraße 21, 1020 Wien",
+  "lat": 48.2183127,
+  "lon": 16.4005317,
+  "cuisine": "Asiatisch, vegan",
+  "web": "https://shiyu-vienna.com/",
+  "note": "Vegane asiatische Küche beim Praterstern.",
+  "source_url": "https://www.vegan.at/leben/vegan-wien-oesterreich-urlaub-pflanzlich-1523"
+ },
+ {
+  "name": "Das süß’kind",
+  "addr": "Sparefrohgasse 1, 1030 Wien",
+  "lat": 48.2067074,
+  "lon": 16.3837675,
+  "cuisine": "Bio-Mittagstisch, vegan",
+  "web": "https://www.das-suesskind.bio/",
+  "note": "Vegane Bio-Mittagsgerichte.",
+  "source_url": "https://www.veganvienna.at/vegan-healthy-restaurants-vienna"
+ },
+ {
+  "name": "Sattva Vegan",
+  "addr": "Apostelgasse 29, 1030 Wien",
+  "lat": 48.1976774,
+  "lon": 16.3966452,
+  "cuisine": "Ayurvedisch, indisch, vegan",
+  "web": "https://www.sattva-vegan.at/",
+  "note": "Ayurvedischer Mittagstisch (Mo–Fr) mit wechselnder Karte.",
+  "source_url": "https://www.vegan.at/leben/vegan-wien-oesterreich-urlaub-pflanzlich-1523"
+ },
+ {
+  "name": "We Vegan by Kaoo",
+  "addr": "Ungargasse 57, 1030 Wien",
+  "lat": 48.1979638,
+  "lon": 16.3874708,
+  "cuisine": "Asiatisches Buffet, vegan",
+  "web": "",
+  "note": "Asiatisches Mittagsbuffet und à la carte. Seit 17.11.2026 in den früheren Vegetasia-Räumen.",
+  "source_url": "https://www.veganharbour.com/we-vegan-kaoo-neu-statt-vegetasia-restaurant-1030-wien/"
+ },
+ {
+  "name": "Café Ausnahmsweise",
+  "addr": "Hofmühlgasse 18, 1060 Wien",
+  "lat": 48.19428,
+  "lon": 16.3515001,
+  "cuisine": "Veganes Café, Bäckerei",
+  "web": "https://www.ausnahmsweise.at/",
+  "note": "Veganes Café mit Bäckerei.",
+  "source_url": "https://www.vegan.at/leben/vegan-wien-oesterreich-urlaub-pflanzlich-1523"
+ },
+ {
+  "name": "Maran Vegan Bistro",
+  "addr": "Stumpergasse 57, 1060 Wien",
+  "lat": 48.1952342,
+  "lon": 16.3427444,
+  "cuisine": "Veganer Mittagstisch",
+  "web": "https://maranvegan.at/",
+  "note": "Mittagstheke im veganen Supermarkt.",
+  "source_url": "https://www.veganvienna.at/vegan-healthy-restaurants-vienna"
+ },
+ {
+  "name": "Superfood Deli",
+  "addr": "Mariahilfer Straße 45, 1060 Wien",
+  "lat": 48.1996797,
+  "lon": 16.3557275,
+  "cuisine": "Bowls, Açaí, Curry, Säfte",
+  "web": "https://www.superfooddeli.at/",
+  "note": "Açaí-Bowls, Suppen, Curry und Säfte (im Raimundhof).",
+  "source_url": "https://www.vegan.at/restaurants/13515"
+ },
+ {
+  "name": "Formosa Vegan Restaurant",
+  "addr": "Schottenfeldgasse 73, 1070 Wien",
+  "lat": 48.2041313,
+  "lon": 16.3430226,
+  "cuisine": "Taiwanesisch, vegan",
+  "web": "",
+  "note": "Taiwanesische Nudeln, Suppen und Fleischersatz-Gerichte.",
+  "source_url": "https://www.ingridhaunold.com/vegan-vienna/"
+ },
+ {
+  "name": "Lin’s Veggie DUMPLIN’",
+  "addr": "Neubaugasse 70, 1070 Wien",
+  "lat": 48.2038496,
+  "lon": 16.3495438,
+  "cuisine": "Dumplings, chinesisch, vegan",
+  "web": "https://www.linsveggiedumplin.com/",
+  "note": "Asiatische Teigtaschen, vegan.",
+  "source_url": "https://www.vegan.at/leben/vegan-wien-oesterreich-urlaub-pflanzlich-1523"
+ },
+ {
+  "name": "Loving Hut Neubau",
+  "addr": "Neubaugürtel 38, 1070 Wien",
+  "lat": 48.2007594,
+  "lon": 16.3377367,
+  "cuisine": "Asiatisch, vegan",
+  "web": "https://lovinghutvienna.com/",
+  "note": "Vegane asiatische Küche.",
+  "source_url": "https://www.vegan.at/leben/vegan-wien-oesterreich-urlaub-pflanzlich-1523"
+ },
+ {
+  "name": "Pizzi*s & Cream",
+  "addr": "Burggasse 25, 1070 Wien",
+  "lat": 48.204001,
+  "lon": 16.3539613,
+  "cuisine": "Pizza, Eis, vegan",
+  "web": "https://www.pizzisandcream.com/",
+  "note": "Vegane Bio-Pizza und Eis.",
+  "source_url": "https://www.vegan.at/leben/vegan-wien-oesterreich-urlaub-pflanzlich-1523"
+ },
+ {
+  "name": "SOULA",
+  "addr": "Schrankgasse 10, 1070 Wien",
+  "lat": 48.2034589,
+  "lon": 16.3548059,
+  "cuisine": "Saisonal, vegan",
+  "web": "https://www.soula.wien/",
+  "note": "Saisonale pflanzliche Küche. Getränkekarte laut Restaurant komplett alkoholfrei.",
+  "source_url": "https://www.soula.wien/"
+ },
+ {
+  "name": "SUSURU",
+  "addr": "Kirchengasse 18, 1070 Wien",
+  "lat": 48.2011251,
+  "lon": 16.3524366,
+  "cuisine": "Japanisch, Ramen, vegan",
+  "web": "https://www.susuru.at/",
+  "note": "Vegane japanische Küche.",
+  "source_url": "https://www.vegan.at/leben/vegan-wien-oesterreich-urlaub-pflanzlich-1523"
+ },
+ {
+  "name": "Vevi",
+  "addr": "Stollgasse 5, 1070 Wien",
+  "lat": 48.198686,
+  "lon": 16.3418238,
+  "cuisine": "Vietnamesisch, vegan",
+  "web": "https://vevirestaurant.at/",
+  "note": "Vegane vietnamesische Küche.",
+  "source_url": "https://www.vegan.at/leben/vegan-wien-oesterreich-urlaub-pflanzlich-1523"
+ },
+ {
+  "name": "Vevi Vegan Rolls & Pots",
+  "addr": "Kaiserstraße 121, 1070 Wien",
+  "lat": 48.208148,
+  "lon": 16.3392092,
+  "cuisine": "Sushi, Hot Pot, vegan",
+  "web": "https://vevirestaurant.at/",
+  "note": "Veganes Sushi und Hot Pot (eigener Standort, nicht Stollgasse).",
+  "source_url": "https://wieninside.at/vegane-restaurants-wien/"
+ },
+ {
+  "name": "Swing Kitchen",
+  "addr": "Josefstädter Straße 73, 1080 Wien",
+  "lat": 48.2104339,
+  "lon": 16.3443085,
+  "cuisine": "Vegane Burger, Fast Food",
+  "web": "https://www.swingkitchen.com/",
+  "note": "Vegane Burger und Pommes.",
+  "source_url": "https://wieninside.at/vegane-restaurants-wien/"
+ },
+ {
+  "name": "Tisch",
+  "addr": "Schlösselgasse 8, 1080 Wien",
+  "lat": 48.2127184,
+  "lon": 16.3534095,
+  "cuisine": "Wiener Küche, vegan",
+  "web": "https://seite.tisch.wien/",
+  "note": "Vegane Wiener Hausmannskost, gelegentlich Themen-Brunch.",
+  "source_url": "https://www.vegan.at/leben/vegan-wien-oesterreich-urlaub-pflanzlich-1523"
+ },
+ {
+  "name": "Velani Josefstadt",
+  "addr": "Laudongasse 48, 1080 Wien",
+  "lat": 48.213252,
+  "lon": 16.3435665,
+  "cuisine": "Österreichisch, vegan",
+  "web": "https://www.velani.at/",
+  "note": "Österreichische Klassiker vegan: Schnitzel, Gulasch.",
+  "source_url": "https://www.veganblatt.com/a/vegane-restaurants-wien"
+ },
+ {
+  "name": "Vevi",
+  "addr": "Albertgasse 51, 1080 Wien",
+  "lat": 48.2135,
+  "lon": 16.3433589,
+  "cuisine": "Vietnamesisch, vegan",
+  "web": "https://vevirestaurant.at/",
+  "note": "Vegane vietnamesische Küche.",
+  "source_url": "https://wieninside.at/vegane-restaurants-wien/"
+ },
+ {
+  "name": "Bistro Narrisch",
+  "addr": "Garnisongasse 18, 1090 Wien",
+  "lat": 48.2171106,
+  "lon": 16.3565852,
+  "cuisine": "Veganer Brunch",
+  "web": "https://bistrodeppat.at/",
+  "note": "Ganztags-Brunch vom Bistro-Deppat-Team.",
+  "source_url": "https://www.vegan.at/leben/vegan-wien-oesterreich-urlaub-pflanzlich-1523"
+ },
+ {
+  "name": "Bröselei",
+  "addr": "Strudlhofgasse 1, 1090 Wien",
+  "lat": 48.221714,
+  "lon": 16.3548689,
+  "cuisine": "Café, Kuchen, glutenfrei, vegan",
+  "web": "https://www.broeselei.at/",
+  "note": "Glutenfreies veganes Café mit Snacks, Kuchen und Muffins.",
+  "source_url": "https://www.vegan.at/restaurants/11681"
+ },
+ {
+  "name": "Superfood Deli",
+  "addr": "Maria-Theresien-Straße 5, 1090 Wien",
+  "lat": 48.215095,
+  "lon": 16.3626875,
+  "cuisine": "Brunch, Bowls, Sandwiches",
+  "web": "https://www.superfooddeli.at/",
+  "note": "Brunch, Bowls, Avocado-Toast und Sandwiches beim Schottentor.",
+  "source_url": "https://www.superfooddeli.at/contact"
+ },
+ {
+  "name": "UuDam",
+  "addr": "Spitalgasse 13, 1090 Wien",
+  "lat": 48.2188467,
+  "lon": 16.3529582,
+  "cuisine": "Vietnamesisch, vegan",
+  "web": "https://www.uudam.at/",
+  "note": "Vietnamesischer Mittagstisch (Mo–Fr) und Teeladen beim Alten AKH.",
+  "source_url": "https://www.vegan.at/leben/vegan-wien-oesterreich-urlaub-pflanzlich-1523"
+ },
+ {
+  "name": "Loving Hut Wienerberg",
+  "addr": "Maria-Kuhn-Gasse 6, 1100 Wien",
+  "lat": 48.1681428,
+  "lon": 16.3440465,
+  "cuisine": "Asiatisch, Buffet, vegan",
+  "web": "https://lovinghutvienna.com/",
+  "note": "Asiatische Gerichte und Buffet. Winterpause ab 18.12.2026 angekündigt.",
+  "source_url": "https://www.vegan.at/leben/vegan-wien-oesterreich-urlaub-pflanzlich-1523"
+ },
+ {
+  "name": "Hi Vegan",
+  "addr": "Wurmbstraße 37, 1120 Wien",
+  "lat": 48.1722555,
+  "lon": 16.3319431,
+  "cuisine": "Vietnamesisch, vegan",
+  "web": "",
+  "note": "Veganes vietnamesisches Restaurant in Meidling.",
+  "source_url": "https://www.vegan-map.com/de/vienna.html"
+ },
+ {
+  "name": "Velani Meidling",
+  "addr": "Schönbrunner Straße 235, 1120 Wien",
+  "lat": 48.1837452,
+  "lon": 16.3331508,
+  "cuisine": "Österreichisch, vegan",
+  "web": "https://www.velani.at/",
+  "note": "Veganes Wirtshaus: Schnitzel, Gulasch, Kaiserschmarrn.",
+  "source_url": "https://www.veganblatt.com/a/vegane-restaurants-wien"
+ },
+ {
+  "name": "Vinavegana",
+  "addr": "Koppreitergasse 28, 1120 Wien",
+  "lat": 48.174789,
+  "lon": 16.3262352,
+  "cuisine": "Vietnamesisch, vegan",
+  "web": "https://www.vinavegana.com/",
+  "note": "Vegane vietnamesische Küche.",
+  "source_url": "https://www.vegan.at/leben/vegan-wien-oesterreich-urlaub-pflanzlich-1523"
+ },
+ {
+  "name": "Bioparadies Naturkost",
+  "addr": "Altgasse 23A, 1130 Wien",
+  "lat": 48.1855084,
+  "lon": 16.2977021,
+  "cuisine": "Bio-Mittagstisch, vegan",
+  "web": "https://bioparadies.at/",
+  "note": "Bioladen mit veganer Mittagstheke, täglich zwei frisch gekochte Gerichte.",
+  "source_url": "https://www.veganvienna.at/vegan-healthy-restaurants-vienna"
+ },
+ {
+  "name": "Café Láska",
+  "addr": "Lainzer Straße 7, 1130 Wien",
+  "lat": 48.185929,
+  "lon": 16.2979083,
+  "cuisine": "Café, Frühstück, vegan",
+  "web": "",
+  "note": "Veganes Frühstück, Snacks und Gebäck nahe Schönbrunn.",
+  "source_url": "https://mangiasenza.com/city/vienna/vegan-cafes-bakeries"
+ },
+ {
+  "name": "Vevi",
+  "addr": "Leithastraße 21, 1200 Wien",
+  "lat": 48.238274,
+  "lon": 16.3767915,
+  "cuisine": "Vietnamesisch, vegan",
+  "web": "https://vevirestaurant.at/",
+  "note": "Vegane vietnamesische Küche in Brigittenau.",
+  "source_url": "https://wieninside.at/vegane-restaurants-wien/"
+ },
+ {
+  "name": "TAU",
+  "addr": "Erzherzog-Karl-Straße 38, 1220 Wien",
+  "lat": 48.2361644,
+  "lon": 16.4372247,
+  "cuisine": "Asiatisch, vegan",
+  "web": "https://www.veganrestauranttau.at/",
+  "note": "Vegane asiatische Küche in der Donaustadt.",
+  "source_url": "https://www.vegan.at/leben/vegan-wien-oesterreich-urlaub-pflanzlich-1523"
+ },
+ {
+  "name": "Vegan Kiss",
+  "addr": "Maria-Tusch-Straße 22, 1220 Wien",
+  "lat": 48.2255348,
+  "lon": 16.5033442,
+  "cuisine": "Bistro, Café, vegan",
+  "web": "https://www.vegankiss.at/",
+  "note": "Veganes Bistro & Café in der Seestadt (Eingang Eva-Maria-Mazzucco-Platz).",
+  "source_url": "https://www.vegankiss.at/kontakt.html"
+ },
+ {
+  "name": "ELOU Café & Bistro",
+  "addr": "Gastgebgasse 6, 1230 Wien",
+  "lat": 48.152238,
+  "lon": 16.2984133,
+  "cuisine": "Frühstück, Bistro, vegan",
+  "web": "https://www.elou.at/",
+  "note": "Veganes Frühstück und Bistro-Gerichte in Liesing.",
+  "source_url": "https://www.vegan.at/leben/vegan-wien-oesterreich-urlaub-pflanzlich-1523"
+ },
+ {
+  "name": "Planty Pizza",
+  "addr": "Hamburgerstraße 18, 1050 Wien",
+  "lat": 48.1955158,
+  "lon": 16.3554693,
+  "cuisine": "Pizza, vegan",
+  "web": "https://plantypizza.at/",
+  "note": "Saisonal: vegane Pizza im Celeste, nur an ausgewählten Terminen – vorher prüfen.",
+  "source_url": "https://plantypizza.at/"
+ }
+]

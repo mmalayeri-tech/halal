@@ -1,0 +1,103 @@
+[
+ {
+  "name": "Tybah",
+  "tier": 1,
+  "proof": "B",
+  "addr": "Ferdinand-Käs-Gasse 3, 1210 Wien",
+  "lat": 48.2802929,
+  "lon": 16.4002613,
+  "cuisine": "Pizza, Burger, Schnitzel, international",
+  "web": "https://www.tybah-wien.at/",
+  "nick": "Floridsdorfer Pizza-Palast",
+  "note": "Laut Zabihah komplett halal, kein Alkohol erlaubt; eigene Getränkekarte nur alkoholfrei (Putenschinken statt Schinken). Halal-Nachweis B: in einem Halal-Verzeichnis gelistet.",
+  "source_url": "https://www.zabihah.com/restaurants/ca6d0056-7767-11ef-95ae-6045bdeb9f57/tybah-pizzeria-ristorante-wien-austria"
+ },
+ {
+  "name": "Hafes",
+  "tier": 2,
+  "addr": "Kaiserstraße 98, 1070 Wien",
+  "lat": 48.2072124,
+  "lon": 16.3396579,
+  "cuisine": "Persisch",
+  "nick": "Hafis' Verse-Küche",
+  "note": "Halal-Schild im Lokal gesehen, als komplett halal gelistet (Zabihah, ohne Zertifikatsangabe). Ob Alkohol ausgeschenkt wird, ist offen. Mi Ruhetag (Falter).",
+  "source_url": "https://www.zabihah.com/restaurants/cb721e25-7767-11ef-95ae-6045bdeb9f57/hafes-neubau-wien"
+ },
+ {
+  "name": "Toranj",
+  "tier": 3,
+  "addr": "Ungargasse 6, 1030 Wien",
+  "lat": 48.2037422,
+  "lon": 16.3854294,
+  "cuisine": "Persisch",
+  "nick": "Bitterorangen-Burg",
+  "note": "Persisch, Halal-Status unbekannt – im Lokal nachfragen.",
+  "source_url": "https://www.falter.at/lokalfuehrer/persische-lokale-in-wien"
+ },
+ {
+  "name": "KOLBE – Persisches Restaurant",
+  "tier": 3,
+  "addr": "Burggasse 42, 1070 Wien",
+  "lat": 48.2043487,
+  "lon": 16.3501334,
+  "cuisine": "Persisch",
+  "nick": "Persische Hütte am Spittelberg",
+  "note": "Persisch, Halal-Status unbekannt – im Lokal nachfragen.",
+  "source_url": "https://www.falter.at/lokalfuehrer/persische-lokale-in-wien"
+ },
+ {
+  "name": "Jas",
+  "tier": 3,
+  "addr": "Brückengasse 8a, 1060 Wien",
+  "lat": 48.1906699,
+  "lon": 16.3488182,
+  "cuisine": "Persisch",
+  "nick": "Jasmin-Jause",
+  "note": "Persisch, Halal-Status unbekannt – im Lokal nachfragen.",
+  "source_url": "https://www.falter.at/lokalfuehrer/persische-lokale-in-wien"
+ },
+ {
+  "name": "Safran",
+  "tier": 3,
+  "addr": "Nußdorfer Straße 49, 1090 Wien",
+  "lat": 48.2281574,
+  "lon": 16.3545923,
+  "cuisine": "Persisch",
+  "nick": "Safran-Salon am Alsergrund",
+  "note": "Persisch, Halal-Status unbekannt – im Lokal nachfragen.",
+  "source_url": "https://www.falter.at/lokalfuehrer/persische-lokale-in-wien"
+ },
+ {
+  "name": "Mo's Delicious",
+  "tier": 3,
+  "addr": "Bognergasse 7a, 1010 Wien",
+  "lat": 48.2101496,
+  "lon": 16.3682944,
+  "cuisine": "Persisch",
+  "nick": "Bognergassen-Berberitze",
+  "note": "Persisch, Halal-Status unbekannt – im Lokal nachfragen.",
+  "source_url": "https://www.falter.at/lokalfuehrer/persische-lokale-in-wien"
+ },
+ {
+  "name": "1001 Nacht",
+  "tier": 3,
+  "addr": "Jörgerstraße 50, 1170 Wien",
+  "lat": 48.2183084,
+  "lon": 16.3339869,
+  "cuisine": "Persisch",
+  "nick": "Märchen-Mahl von Hernals",
+  "note": "Persisch, Halal-Status unbekannt – im Lokal nachfragen.",
+  "source_url": "https://www.falter.at/lokalfuehrer/persische-lokale-in-wien"
+ },
+ {
+  "name": "Emran",
+  "tier": 3,
+  "addr": "Gellertgasse 7-9, 1100 Wien",
+  "lat": 48.1766803,
+  "lon": 16.3830909,
+  "cuisine": "Persisch",
+  "nick": "Favoritner Fesenjan-Festung",
+  "note": "Persisch, Halal-Status unbekannt – im Lokal nachfragen.",
+  "source_url": "https://www.speisekarte.de/wien-%C3%B6sterreich/restaurants/persisches-restaurant"
+ }
+]
