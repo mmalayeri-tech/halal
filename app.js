@@ -223,7 +223,7 @@
       ${p.addr ? `<p class="prow">${ico("pin")}<span>${esc(p.addr)}</span></p>` : ""}
       ${p.hours ? `<p class="prow">${ico("clock")}<span>${esc(p.hours)}</span></p>` : ""}
       ${p.note ? `<p class="prow">${ico("info")}<span>${esc(p.note)}</span></p>` : ""}
-      <p class="psrc">Quelle: ${esc(p.src)}${me ? ` · ${fmt(p._d)}` : ""}</p>
+      <p class="psrc">Quelle: ${p.source_url && /^https:\/\//.test(p.source_url) ? `<a href="${esc(p.source_url)}" target="_blank" rel="noopener noreferrer">${esc(p.src)}</a>` : esc(p.src)}${me ? ` · ${fmt(p._d)}` : ""}</p>
       <div class="pact">
         <button class="btn way js-way" data-lat="${p.lat}" data-lon="${p.lon}" data-name="${esc(p.name)}">${ico("route")} Wegpunkt setzen</button>
         <a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}" target="_blank" rel="noopener">${ico("map")} Google Maps</a>
@@ -493,7 +493,7 @@
         const r = await fetch(h, { method: "POST", body: "data=" + encodeURIComponent(q) });
         if (!r.ok) continue;
         const els = (await r.json()).elements;
-        const curated = window.PLACES.filter((p) => p.src === "Recherche");
+        const curated = window.PLACES.slice();
         const fresh = [];
         for (const e of els) {
           const t = e.tags || {};
@@ -501,7 +501,12 @@
           const tier = classify(t);
           if (!tier) continue;
           const lat = e.lat ?? e.center?.lat, lon = e.lon ?? e.center?.lon;
-          if (curated.some((p) => p.name.toLowerCase() === t.name.toLowerCase() && km(p, { lat, lon }) < 0.15)) continue;
+          const normName = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").replace(/[^a-z0-9]/g, "");
+          const liveKey = normName(t.name);
+          if (curated.concat(fresh).some((p) => {
+            const d = km(p, { lat, lon }), k = normName(p.name);
+            return d < 0.008 || (d < 0.15 && (k === liveKey || (Math.min(k.length, liveKey.length) >= 5 && (k.includes(liveKey) || liveKey.includes(k)))));
+          })) continue;
           const old = window.PLACES.find((p) => p.name === t.name && Math.abs(p.lat - lat) < 0.002);
           fresh.push({
             name: t.name, tier, lat, lon, src: "OpenStreetMap", note: old?.note || "",

@@ -143,6 +143,23 @@ for u in json.load(open(os.path.join(here, "nutzerliste.json"))):
             nick=CUR_NICK.get(u["name"]) or nick(u["name"], {"Turkish": "turkish", "Burgers": "burger", "Chicken": "chicken",
               "Iranian": "persian", "Indian": "indian", "Pizza": "pizza"}.get(u["cuisine"], "")), web="", hours=""))
 
+# Vienna research TSV import
+import csv, unicodedata, re
+def research_key(value):
+    return "".join(c for c in unicodedata.normalize("NFKD",value.casefold()) if c.isascii() and c.isalnum())
+with open(os.path.join(here,"vienna-research.tsv"),encoding="utf-8",newline="") as src_file:
+    for row in csv.DictReader(src_file,delimiter="\t"):
+        p={k:row[k] for k in ("name","addr","note","cuisine")}
+        p.update(tier=int(row["tier"]), lat=float(row["lat"]), lon=float(row["lon"]), src=("OpenStreetMap" if "www.openstreetmap.org/" in row["source"] else "Recherche"), source_url=row["source"], checked="2026-12-10", nick="")
+        n=research_key(p["name"])
+        # Exact branch identity or overlapping named pins. Allow distinct signed mall units.
+        def overlaps(q):
+            m=research_key(q["name"])
+            same=n==m
+            if same and q.get("addr") and research_key(q["addr"])==research_key(p["addr"]): return True
+            return dist(p,q)<155 and (same or min(len(m),len(n))>=5 and (m in n or n in m))
+        if not any(overlaps(q) for q in places): places.append(p)
+
 with open(os.path.join(here, "..", "data.js"), "w") as f:
     f.write("// Automatisch erzeugt von scripts/build_data.py – nicht von Hand bearbeiten.\n")
     f.write("window.PLACES = " + json.dumps(places, ensure_ascii=False, indent=1) + ";\n")
