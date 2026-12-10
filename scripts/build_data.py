@@ -27,7 +27,9 @@ CURATED = [
  dict(name="Asia Haus Hui Chun Yuan", tier=3, lat=48.193195, lon=16.3194489, addr="Felberstraße 108, 1150 Wien", cuisine="Chinesisch", note="Halal-Angabe nur auf einem Portal – unbestätigt."),
  dict(name="Swing Kitchen", tier=3, lat=48.2112102, lon=16.3786622, addr="Schwedenplatz 3-4, 1010 Wien", cuisine="Vegane Burger", note="100 % vegan, kein Fleisch."),
  dict(name="Swing Kitchen", tier=3, lat=48.1971811, lon=16.3438398, addr="Schottenfeldgasse 3, 1070 Wien", cuisine="Vegane Burger", note="100 % vegan, kein Fleisch."),
- # Kaiser's – Kaiser'schmarrn (Nutzerwunsch): Kaiserschmarrn ohne Alkohol
+ # Jaffa Street Food (Nutzerwunsch): vegan, Getränkekarte ohne Alkohol
+dict(name="Jaffa Street Food", tier=3, lat=48.2308314, lon=16.3755023, addr="Rauscherstraße 1, 1200 Wien", cuisine="Falafel, Hummus, nahöstlich, vegan", web="https://www.jaffastreetfood.at/en", hours="Mo–So 11:00–22:00", note="Rein veganes Falafel-Lokal (Falafel, Hummus, Fateh). Laut Getränkekarte kein Alkohol. Kein Fleisch – daher keine Halal-Zertifizierung nötig/vorhanden."),
+# Kaiser's – Kaiser'schmarrn (Nutzerwunsch): Kaiserschmarrn ohne Alkohol
  dict(name="Kaiser's – Kaiser'schmarrn", tier=3, lat=48.2113006, lon=16.3778752, addr="Franz-Josefs-Kai 13, 1010 Wien", cuisine="Kaiserschmarrn, österreichisch", web="https://kaisers-original.com/", note="Kaiserschmarrn-Spezialist, laut Lokal ohne Alkohol (auch ohne Rosinen möglich). Vegetarisch, nicht halal-zertifiziert."),
  dict(name="Kaiser's – Kaiser'schmarrn", tier=3, lat=48.1962145, lon=16.3423306, addr="Mariahilfer Straße 119, 1070 Wien", cuisine="Kaiserschmarrn, österreichisch", web="https://kaisers-original.com/", note="Kaiserschmarrn-Spezialist, laut Lokal ohne Alkohol (auch ohne Rosinen möglich). Vegetarisch, nicht halal-zertifiziert."),
  dict(name="Kaiser's – Kaiser'schmarrn", tier=3, lat=48.1804312, lon=16.3758922, addr="Favoritenstraße 83, 1100 Wien", cuisine="Kaiserschmarrn, österreichisch", web="https://kaisers-original.com/", note="Kaiserschmarrn-Spezialist, laut Lokal ohne Alkohol (auch ohne Rosinen möglich). Vegetarisch, nicht halal-zertifiziert."),
@@ -61,7 +63,7 @@ NICK = {  # kreative Spitznamen nach Küche
  "nepalese": ["Himalaya-Happen"], "noodles": ["Nudel-Nirwana"],
  "supermarket": ["Basar-Brücke", "Vorrats-Kammer", "Gewürz-Gewölbe"], "convenience": ["Ecken-Basar"], "butcher": ["Fleisch-Vertrauen"],
 }
-CUR_NICK = {"Döner'ci":"Der Favoritner Fleischmeister","Berliner Döner":"Spree trifft Donau","Das Göxl":"Schnitzel-Schatzkammer",
+CUR_NICK = {"Jaffa Street Food":"Falafel-Fähre aus Jaffa","Döner'ci":"Der Favoritner Fleischmeister","Berliner Döner":"Spree trifft Donau","Das Göxl":"Schnitzel-Schatzkammer",
  "Jasmin Al Sham":"Damaskus-Duft","Mazaj":"Meidlinger Mezze-Magie","Pars":"Persischer Teppich der Teller","Der Wiener Deewan":"Curry nach Herzenslust",
  "Kent":"Kebap-Kathedrale","Indien Village":"Lamm-Lagune","Levante":"Schnitzel aus dem Morgenland","Tian":"Himmlisches Grün","Swing Kitchen":"Vegane Burger-Bühne",
  "Malak Al-Aqsa":"Floridsdorfer Falafel-Festung","Schesch Besch":"Seidenstraßen-Schmaus","Zushi Market":"Halal-Sushi-Karussell",

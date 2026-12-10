@@ -225,6 +225,19 @@ window.PLACES = [
   "src": "Recherche"
  },
  {
+  "name": "Jaffa Street Food",
+  "tier": 3,
+  "lat": 48.2308314,
+  "lon": 16.3755023,
+  "addr": "Rauscherstraße 1, 1200 Wien",
+  "cuisine": "Falafel, Hummus, nahöstlich, vegan",
+  "web": "https://www.jaffastreetfood.at/en",
+  "hours": "Mo–So 11:00–22:00",
+  "note": "Rein veganes Falafel-Lokal (Falafel, Hummus, Fateh). Laut Getränkekarte kein Alkohol. Kein Fleisch – daher keine Halal-Zertifizierung nötig/vorhanden.",
+  "nick": "Falafel-Fähre aus Jaffa",
+  "src": "Recherche"
+ },
+ {
   "name": "Kaiser's – Kaiser'schmarrn",
   "tier": 3,
   "lat": 48.2113006,
