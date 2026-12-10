@@ -233,3 +233,19 @@ body[data-theme="nacht"] .maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
 body[data-theme="nacht"] .maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: #1C1C1E; }
 body[data-theme="nacht"] .maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: #1C1C1E; }
 body[data-theme="nacht"] .popup a { color: #6EE7B7; }
+
+/* iPhone-Statusleiste / Notch: Inhalte in den sicheren Bereich */
+.top { padding-top: max(12px, env(safe-area-inset-top)); padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+.filters { padding-left: max(12px, env(safe-area-inset-left)); }
+.panel { padding-bottom: env(safe-area-inset-bottom); }
+.chip { color: var(--ink); -webkit-tap-highlight-color: transparent; }
+/* Standort-Steuerung unten rechts, mit dem Daumen erreichbar */
+.hud-br { right: 12px; bottom: 44px; }
+.hudbtn.locate { color: #0A84FF; }
+.hudbtn.on { background: #0A84FF; color: #fff; }
+.pickhint { left: 12px; right: 74px; top: 12px; max-width: 360px; display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px;
+  border-radius: 14px; background: #0A84FF; color: #fff; font: 600 14px/1.2 system-ui, -apple-system, sans-serif; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+.pickhint span:not(.ico) { flex: 1; }
+.pickhint > .ico { width: 18px; height: 18px; }
+.pickhint .hudbtn { color: #fff; min-width: 34px; height: 34px; width: 34px; }
+.me { cursor: grab; }

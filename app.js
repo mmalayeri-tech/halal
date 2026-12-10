@@ -193,8 +193,9 @@
     </div>`;
   }
   const openPlace = (p) => popup.setLngLat([p.lon, p.lat]).setHTML(popupHtml(p)).addTo(map);
-  map.on("click", "blips", (e) => openPlace(shown[e.features[0].properties.i]));
+  map.on("click", "blips", (e) => !picking && openPlace(shown[e.features[0].properties.i]));
   map.on("click", "clusters", async (e) => {
+    if (picking) return;
     const f = e.features[0];
     const z = await map.getSource("places").getClusterExpansionZoom(f.properties.cluster_id);
     map.easeTo({ center: f.geometry.coordinates, zoom: z + 0.3 });
@@ -271,27 +272,45 @@
     shown.forEach((p) => c[p.tier]++);
     $("#status").textContent = me
       ? `${shown.length} Orte, nach Entfernung sortiert. Am nächsten: ${shown[0] ? `${shown[0].name} (${fmt(shown[0]._d)})` : "–"}`
-      : `${shown.length} Orte · Reines Gold ${c[1]} · Halal-Hafen ${c[2]} · Grüne Oase ${c[3]} · Halal-Basar ${c[4]}. Tippe auf „In meiner Nähe“.`;
+      : `${shown.length} Orte · Reines Gold ${c[1]} · Halal-Hafen ${c[2]} · Grüne Oase ${c[3]} · Halal-Basar ${c[4]}. Tippe unten rechts auf den Pfeil (GPS) oder die Nadel (Standort wählen).`;
   }
 
   // ---------- Standort ----------
   const meEl = document.createElement("div");
   meEl.className = "me";
-  const meMarker = new maplibregl.Marker({ element: meEl });
+  const meMarker = new maplibregl.Marker({ element: meEl, draggable: true });
+  let picking = false;
+  function setMe(lat, lon, fit = true) {
+    me = { lat, lon };
+    meMarker.setLngLat([lon, lat]).addTo(map);
+    render();
+    if (!fit) return;
+    const b = new maplibregl.LngLatBounds([lon, lat], [lon, lat]);
+    shown.slice(0, 5).forEach((p) => b.extend([p.lon, p.lat]));
+    map.fitBounds(b, { padding: 90, pitch: 55, maxZoom: 16.5 });
+  }
+  // Marker verschieben = Standort korrigieren
+  meMarker.on("dragend", () => { const l = meMarker.getLngLat(); setMe(l.lat, l.lng, false); });
+  const setPicking = (on) => {
+    picking = on;
+    $("#pickhint").hidden = !on;
+    $("#pickme").classList.toggle("on", on);
+    map.getCanvas().style.cursor = on ? "crosshair" : "";
+  };
+  $("#pickme").onclick = () => setPicking(!picking);
+  $("#pick-cancel").onclick = () => setPicking(false);
+  map.on("click", (e) => {
+    if (!picking) return;
+    setPicking(false);
+    setMe(e.lngLat.lat, e.lngLat.lng);
+  });
   $("#locate").onclick = () => {
+    setPicking(false);
     if (!navigator.geolocation) return ($("#status").textContent = "Dein Browser unterstützt keine Standortbestimmung.");
     $("#status").textContent = "Suche deinen Standort …";
     navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        me = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-        meMarker.setLngLat([me.lon, me.lat]).addTo(map);
-        render();
-        const near = shown.slice(0, 5);
-        const b = new maplibregl.LngLatBounds([me.lon, me.lat], [me.lon, me.lat]);
-        near.forEach((p) => b.extend([p.lon, p.lat]));
-        map.fitBounds(b, { padding: 90, pitch: 55, maxZoom: 16.5 });
-      },
-      () => ($("#status").textContent = "Standort nicht verfügbar – bitte Freigabe erlauben."),
+      (pos) => setMe(pos.coords.latitude, pos.coords.longitude),
+      () => { $("#status").textContent = "Standort nicht verfügbar – tippe auf die Nadel und wähle ihn auf der Karte."; setPicking(true); },
       { enableHighAccuracy: true, timeout: 10000 }
     );
   };

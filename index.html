@@ -27,7 +27,6 @@
     </div>
     <div class="topbtns">
       <button id="account" class="btn acc"><span class="ico" style="--i:url(assets/icons/ui/user.svg)" aria-hidden="true"></span><span class="acc-name">Anmelden</span></button>
-      <button id="locate" class="btn primary"><span class="ico" style="--i:url(assets/icons/ui/location.svg)" aria-hidden="true"></span><span class="lbl">In meiner Nähe</span></button>
     </div>
   </header>
 
@@ -60,6 +59,13 @@
         </div>
         <div class="keys">WASD bewegen · Q/E drehen · R/F neigen</div>
       </div>
+      <div class="hud hud-br">
+        <div class="hudgroup">
+          <button id="pickme" class="hudbtn sq" title="Standort auf der Karte wählen" aria-label="Standort auf der Karte wählen"><span class="ico" style="--i:url(assets/icons/ui/pin.svg)" aria-hidden="true"></span></button>
+          <button id="locate" class="hudbtn sq locate" title="In meiner Nähe (GPS)" aria-label="In meiner Nähe (GPS)"><span class="ico" style="--i:url(assets/icons/ui/location.svg)" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <div id="pickhint" class="hud pickhint" hidden><span class="ico" style="--i:url(assets/icons/ui/pin.svg)" aria-hidden="true"></span><span>Tippe auf die Karte, wo du bist</span><button id="pick-cancel" class="hudbtn sq" aria-label="Abbrechen"><span class="ico" style="--i:url(assets/icons/ui/close.svg)" aria-hidden="true"></span></button></div>
       <div id="waypoint" class="hud waypoint" hidden>
         <span class="wp-ico"><span class="ico" style="--i:url(assets/icons/ui/route.svg)"></span></span><span id="wp-text"></span>
         <button id="wp-clear" class="hudbtn sq" title="Wegpunkt löschen" aria-label="Wegpunkt löschen"><span class="ico" style="--i:url(assets/icons/ui/close.svg)"></span></button>
